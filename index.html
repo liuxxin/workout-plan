@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Cpath d='M16 26h6v12h-6zm26 0h6v12h-6zM22 30h20v4H22zm-10-1h4v6h-4zm36 0h4v6h-4z' fill='%23f97316'/%3E%3C/svg%3E" />
+  <meta name="description" content="周一至周末全套健身动作图解与打卡清单（29 张解剖动作示范图、分组打卡、负重记录、组间与有氧倒计时）" />
+  <meta property="og:title" content="全周训练计划 · 动作图解与打卡" />
+  <meta property="og:description" content="推 / 拉 / 腿 / 推拉循环 / 肩+手臂 / 周末坡度有氧 · 29 张动作示范图 + 分组打卡 + 倒计时" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://liuxxin.github.io/workout-plan/images/barbell-bench-press.jpg" />
+  <title>全周训练计划 · 动作图解与打卡</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+      background: #f2f4f8;
+      color: #0f172a;
+      line-height: 1.55;
+      padding: 12px 12px calc(92px + env(safe-area-inset-bottom));
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 680px; margin: 0 auto; }
+
+    /* Hero Banner — matches push-day & leg-day exact signature look */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 70%, #334155 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 18px 18px 16px;
+      margin-bottom: 10px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.14);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -45px; top: -45px;
+      width: 170px; height: 170px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(249,115,22,0.34) 0%, rgba(249,115,22,0) 70%);
+      pointer-events: none;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-left { min-width: 0; flex: 1; }
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #fdba74;
+      background: rgba(234,88,12,0.2);
+      border: 1px solid rgba(251,146,60,0.36);
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 7px;
+    }
+    .hero h1 { font-size: 21px; font-weight: 800; line-height: 1.25; }
+    .hero-sub { font-size: 12.2px; color: #cbd5e1; margin-top: 5px; line-height: 1.5; }
+    .hero-btns { display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; }
+    .hero-btn {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #e2e8f0;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .hero-btn:hover { background: rgba(255,255,255,0.18); }
+    .hero-btn.share { background: rgba(234,88,12,0.26); border-color: rgba(251,146,60,0.5); color: #ffedd5; }
+    .hero-btn.confirming { background: #dc2626; border-color: #f87171; color: #ffffff; }
+
+    .prog-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: #e2e8f0;
+      margin-top: 13px;
+      margin-bottom: 6px;
+      font-variant-numeric: tabular-nums;
+      position: relative;
+      z-index: 1;
+      flex-wrap: wrap;
+    }
+    .prog-right { display: inline-flex; align-items: center; gap: 8px; }
+    .week-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: #cbd5e1;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.14);
+      padding: 1px 8px;
+      border-radius: 999px;
+    }
+    .prog-track {
+      height: 8px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+      z-index: 1;
+    }
+    .prog-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f97316, #22c55e);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Sticky 6-Day Switcher */
+    .week-bar-wrap {
+      position: sticky;
+      top: 8px;
+      z-index: 35;
+      margin-bottom: 10px;
+    }
+    .week-bar {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 5px;
+      background: rgba(255,255,255,0.95);
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 6px;
+      box-shadow: 0 4px 16px rgba(15,23,42,0.06);
+      backdrop-filter: blur(10px);
+    }
+    .day-tab {
+      border: 1px solid transparent;
+      background: #f8fafc;
+      color: #334155;
+      border-radius: 10px;
+      padding: 6px 2px 5px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+      transition: all 0.16s ease;
+      position: relative;
+      min-width: 0;
+    }
+    .day-tab:hover { background: #f1f5f9; }
+    .day-tab .dt-day {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #64748b;
+      line-height: 1.15;
+    }
+    .day-tab .dt-tag {
+      font-size: 12.5px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: #0f172a;
+      white-space: nowrap;
+    }
+    .day-tab .dt-stat {
+      font-size: 10px;
+      font-weight: 700;
+      color: #94a3b8;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+    .day-tab.is-today::after {
+      content: "";
+      position: absolute;
+      top: 4px; right: 5px;
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: #ea580c;
+    }
+    .day-tab.day-done { background: #f0fdf4; border-color: #bbf7d0; }
+    .day-tab.day-done .dt-stat { color: #16a34a; }
+    .day-tab.active {
+      background: #0f172a;
+      border-color: #0f172a;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(15,23,42,0.18);
+    }
+    .day-tab.active .dt-day { color: #cbd5e1; }
+    .day-tab.active .dt-tag { color: #ffffff; }
+    .day-tab.active .dt-stat { color: #fb923c; }
+    .day-tab.active.day-done .dt-stat { color: #4ade80; }
+
+    /* Thursday Push/Pull Cycle Banner */
+    .cycle-bar {
+      display: none;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .cycle-bar.show { display: flex; }
+    .cycle-info { font-size: 12.5px; font-weight: 700; color: #9a3412; }
+    .cycle-info span { display: block; font-size: 11.5px; font-weight: 500; color: #c2410c; margin-top: 1px; }
+    .cycle-seg {
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: #ffffff;
+      border: 1px solid #fdba74;
+      border-radius: 10px;
+      padding: 3px;
+    }
+    .cycle-btn {
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .cycle-btn.active { background: #ea580c; color: #ffffff; }
+
+    /* Local Handoff Banner */
+    .save-banner {
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-radius: 14px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+    }
+    .save-title { font-size: 12.2px; font-weight: 700; color: #9a3412; margin-bottom: 8px; }
+    .save-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .save-btn {
+      display: block; text-align: center; text-decoration: none;
+      font-size: 12.2px; font-weight: 700; padding: 8px 8px; border-radius: 10px;
+      background: #ffffff; color: #0f172a; border: 1px solid #fdba74;
+    }
+    .save-btn.primary { background: #ea580c; color: #ffffff; border-color: #ea580c; }
+
+    /* Quick Jump Chips */
+    .quick-nav {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .quick-nav::-webkit-scrollbar { display: none; }
+    .q-chip {
+      flex: 0 0 auto;
+      text-decoration: none;
+      color: #334155;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .q-chip strong { color: #ea580c; margin-right: 2px; }
+    .q-chip span { color: #64748b; margin-left: 3px; font-variant-numeric: tabular-nums; }
+    .q-chip.done { background: #f0fdf4; border-color: #bbf7d0; color: #15803d; text-decoration: line-through; }
+    .q-chip.filter-chip { background: #f8fafc; border-color: #cbd5e1; color: #0f172a; font-weight: 700; }
+    .q-chip.filter-chip.on { background: #fff7ed; border-color: #ea580c; color: #ea580c; }
+
+    /* Exercise Cards */
+    .cards { display: flex; flex-direction: column; gap: 14px; }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(15,23,42,0.04);
+      scroll-margin-top: 76px;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .card.done { border-color: #86efac; background: #fcfffd; }
+    .card.hidden-done { display: none; }
+    .media {
+      position: relative;
+      background: #f7f8fa;
+      aspect-ratio: 4/3;
+      border-bottom: 1px solid #eef2f6;
+      cursor: zoom-in;
+      overflow: hidden;
+    }
+    .media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.28s ease;
+    }
+    .media:hover img { transform: scale(1.015); }
+    .order-badge {
+      position: absolute;
+      top: 10px; left: 10px;
+      background: rgba(15,23,42,0.85);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .card.done .order-badge { background: #16a34a; }
+    .zoom-hint {
+      position: absolute;
+      right: 10px; bottom: 10px;
+      background: rgba(255,255,255,0.92);
+      color: #475569;
+      border: 1px solid #e2e8f0;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .card-body { padding: 14px 15px 15px; display: flex; flex-direction: column; gap: 10px; }
+    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .title-wrap { display: flex; align-items: flex-start; gap: 9px; min-width: 0; }
+    .main-cb { width: 21px; height: 21px; margin-top: 2px; accent-color: #16a34a; flex-shrink: 0; cursor: pointer; }
+    .card-title { font-size: 18px; font-weight: 800; line-height: 1.2; }
+    .card.done .card-title { color: #15803d; }
+    .card-en { font-size: 11.5px; color: #64748b; margin-top: 2px; }
+    .prescription {
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      color: #ea580c;
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 9px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+    .card.done .prescription { background: #f0fdf4; border-color: #bbf7d0; color: #16a34a; }
+    .tags-row { display: flex; flex-wrap: wrap; gap: 5px; }
+    .tag { font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px; }
+    .tag.muscle { background: #fff1ec; color: #c2410c; border: 1px solid #fed7c7; }
+    .tag.rest { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+
+    .sets-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px; }
+    .sets-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; }
+    .sets-label { font-size: 12px; font-weight: 700; color: #475569; }
+    .weight-wrap { font-size: 12px; color: #64748b; display: inline-flex; align-items: center; gap: 4px; }
+    .weight-input {
+      width: 64px;
+      padding: 3px 6px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: right;
+      background: #ffffff;
+      color: #0f172a;
+    }
+    .sets-pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .set-btn {
+      flex: 1 1 60px;
+      padding: 8px 4px;
+      border-radius: 9px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .set-btn.done { background: #16a34a; border-color: #16a34a; color: #ffffff; }
+    .rest-trigger {
+      padding: 8px 9px;
+      border-radius: 9px;
+      border: 1px dashed #fdba74;
+      background: #fff7ed;
+      color: #ea580c;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .cues { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+    .cues li { position: relative; padding-left: 14px; font-size: 13px; color: #334155; }
+    .cues li::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 8px;
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: #ea580c;
+    }
+    .pitfall {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    /* Weekend Cardio Special Layout */
+    .cardio-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .cardio-tile {
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 10px 11px;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      transition: all 0.15s ease;
+    }
+    .cardio-tile:hover { border-color: #cbd5e1; }
+    .cardio-tile.done { background: #f0fdf4; border-color: #86efac; }
+    .ct-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .ct-check {
+      width: 20px; height: 20px;
+      border-radius: 6px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+    .cardio-tile.done .ct-check { background: #16a34a; border-color: #16a34a; }
+    .ct-badge {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #ea580c;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+    .cardio-tile.done .ct-badge { background: #dcfce7; border-color: #86efac; color: #15803d; }
+    .ct-title { font-size: 15px; font-weight: 800; color: #0f172a; margin-top: 2px; }
+    .cardio-tile.done .ct-title { color: #15803d; }
+    .ct-sub { font-size: 11.5px; color: #64748b; line-height: 1.4; }
+
+    .cardio-timer-box {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      border-radius: 13px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .cardio-clock {
+      font-size: 28px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+    }
+    .cardio-clock.running { color: #fb923c; }
+    .cardio-clock.zero { color: #4ade80; }
+    .cardio-clock-sub { font-size: 11.5px; color: #cbd5e1; }
+    .cardio-ctrl { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .c-btn {
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.1);
+      color: #e2e8f0;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    .c-btn.primary { background: #ea580c; border-color: #ea580c; color: #ffffff; }
+
+    .empty-done {
+      text-align: center;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #15803d;
+      border-radius: 16px;
+      padding: 24px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      grid-column: 1 / -1;
+    }
+
+    .footer-tip {
+      margin-top: 14px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 13px 14px;
+      font-size: 12.5px;
+      color: #475569;
+      line-height: 1.6;
+    }
+    .footer-tip strong { color: #0f172a; }
+    .footer-actions {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #eef2f6;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: #64748b;
+    }
+    .week-reset-btn {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #475569;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .week-reset-btn.confirming { background: #dc2626; border-color: #dc2626; color: #ffffff; }
+
+    /* Bottom Fixed Rest Timer Dock */
+    .bottom-dock {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      background: rgba(15,23,42,0.95);
+      color: #ffffff;
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+      display: flex;
+      justify-content: center;
+      backdrop-filter: blur(10px);
+      z-index: 45;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .dock-inner {
+      width: 100%;
+      max-width: 1120px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .dock-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .dock-timer {
+      font-size: 20px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      min-width: 58px;
+      color: #ffffff;
+    }
+    .dock-timer.running { color: #fb923c; }
+    .dock-timer.zero { color: #4ade80; }
+    .dock-presets { display: flex; gap: 4px; }
+    .mini-btn {
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.08);
+      color: #e2e8f0;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 7px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .mini-btn.active { background: rgba(234,88,12,0.3); border-color: #fb923c; color: #fed7aa; }
+    .dock-right { display: flex; gap: 6px; align-items: center; }
+    .dock-action {
+      border: none;
+      background: #ea580c;
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Fullscreen Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15,23,42,0.92);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 90;
+      gap: 12px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 100%;
+      max-height: 74vh;
+      border-radius: 14px;
+      background: #f7f8fa;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    }
+    .lb-caption { color: #ffffff; font-size: 15px; font-weight: 700; text-align: center; }
+    .lb-sub { color: #cbd5e1; font-size: 12.5px; text-align: center; margin-top: -6px; }
+    .lb-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+    .lb-nav-btn {
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.1);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lb-close {
+      border: none;
+      background: #ea580c;
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 8px 22px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 84px;
+      transform: translateX(-50%) translateY(16px);
+      background: rgba(15,23,42,0.94);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.14);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 95;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Desktop 2-Column Editorial Layout — matches leg-day-workout/index.html */
+    @media (min-width: 860px) {
+      body { padding: 20px 24px 96px; }
+      .wrap { max-width: 1120px; }
+      .hero { padding: 24px 28px 20px; border-radius: 20px; margin-bottom: 14px; }
+      .hero h1 { font-size: 26px; }
+      .hero-sub { font-size: 13px; }
+      .hero-btns { flex-direction: row; }
+      .week-bar { padding: 8px; gap: 8px; }
+      .day-tab { padding: 9px 6px 8px; }
+      .day-tab .dt-day { font-size: 11.5px; }
+      .day-tab .dt-tag { font-size: 15px; }
+      .day-tab .dt-stat { font-size: 11px; }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+        align-items: start;
+      }
+      .card.cardio-card {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: 1.05fr 1fr;
+      }
+      .card.cardio-card .media {
+        height: 100%;
+        aspect-ratio: auto;
+        border-bottom: none;
+        border-right: 1px solid #eef2f6;
+      }
+      .card.cardio-card .card-body { padding: 20px 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-top">
+        <div class="hero-left">
+          <div class="eyebrow" id="heroEyebrow">PLAN · 全周训练图解</div>
+          <h1 id="heroTitle">全周训练计划</h1>
+          <div class="hero-sub" id="heroSub"></div>
+        </div>
+        <div class="hero-btns">
+          <button type="button" class="hero-btn share" id="shareBtn">复制战报</button>
+          <button type="button" class="hero-btn" id="resetBtn">清空今日</button>
+        </div>
+      </div>
+      <div class="prog-row">
+        <span id="statDone">0/0 项 · 0/0 组</span>
+        <span class="prog-right">
+          <span class="week-badge" id="weekBadge">本周 0/6 天</span>
+          <strong id="statPct">0%</strong>
+        </span>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+    </header>
+
+    <div class="week-bar-wrap">
+      <nav class="week-bar" id="weekBar" aria-label="一周训练切换"></nav>
+    </div>
+
+    <div class="cycle-bar" id="cycleBar">
+      <div class="cycle-info">
+        周四｜推拉循环
+        <span>打卡进度与周一/周二独立，负重记录自动互通</span>
+      </div>
+      <div class="cycle-seg">
+        <button type="button" class="cycle-btn" data-cycle="push">🔥 本周四练推</button>
+        <button type="button" class="cycle-btn" data-cycle="pull">💪 本周四练拉</button>
+      </div>
+    </div>
+
+    
+    <div class="save-banner" id="localHandoff" style="display:none;">
+      <div class="save-title">📱 存进手机 / 发到微信，去健身房断网也能随时看</div>
+      <div class="save-actions">
+        <a class="save-btn primary" href="posters.html">🖼 每日高清长图（存相册）</a>
+        <a class="save-btn" href="全周训练计划-微信手机版.html" download="全周训练计划-微信手机版.html">💾 下载单文件离线版</a>
+      </div>
+    </div>
+    
+
+    <nav class="quick-nav" id="quickNav" aria-label="动作快速导航"></nav>
+
+    <main class="cards" id="cardsGrid"></main>
+
+    <section class="footer-tip">
+      <div><strong>练前 / 练后提醒：</strong><span id="footerTipText"></span></div>
+      <div class="footer-actions">
+        <span>打卡与负重自动保存在当前设备（支持微信浮窗与离线查看）</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;"><a class="week-reset-btn" href="posters.html" style="text-decoration:none;">🖼 每日高清长图</a><button type="button" class="week-reset-btn" id="weekResetBtn">清空本周全部打卡</button></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="bottom-dock" id="bottomDock">
+    <div class="dock-inner">
+      <div class="dock-left">
+        <span class="dock-timer" id="timerDisplay">01:30</span>
+        <div class="dock-presets">
+          <button type="button" class="mini-btn" data-preset="60">60s</button>
+          <button type="button" class="mini-btn active" data-preset="90">90s</button>
+          <button type="button" class="mini-btn" data-preset="120">120s</button>
+          <button type="button" class="mini-btn" data-preset="180">180s</button>
+        </div>
+      </div>
+      <div class="dock-right">
+        <button type="button" class="dock-action" id="timerToggle">开始休息</button>
+        <button type="button" class="mini-btn" id="timerReset">重置</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="动作示范图放大">
+    <img id="lbImg" src="" alt="" />
+    <div class="lb-caption" id="lbCap"></div>
+    <div class="lb-sub" id="lbSub"></div>
+    <div class="lb-actions">
+      <button type="button" class="lb-nav-btn" id="lbPrev">← 上一个</button>
+      <button type="button" class="lb-nav-btn" id="lbNext">下一个 →</button>
+      <button type="button" class="lb-close" id="lbClose">关闭</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const DATA = {"days": [{"key": "mon", "dayShort": "周一", "tagShort": "推", "eyebrow": "PUSH DAY · 8 动作 · 共 33 组", "title": "周一｜推（胸 · 肩 · 三头 · 腹）", "sub": "双杠臂屈伸 4组 · 杠铃卧推 5×8 · 上斜哑铃卧推 4×10 · 绳索夹胸 4×15 · 哑铃飞鸟 4×12 · 反向蝴蝶机 4×12 · 绳索下压 4×12 · 悬垂举腿 4×20", "tip": "推胸前务必花 5 分钟做肩袖内外旋 + 弹力带绕肩热身，卧推先做 2 组递增空杆热身；全程沉肩不耸肩；练完做胸大肌门框拉伸与三头拉伸放松。", "type": "strength", "exercises": [{"id": "parallel-bar-dips", "order": "01", "name": "双杠臂屈伸", "en": "Parallel Bar Dips", "sets": 4, "repsLabel": "4组 · 剩1~2次力竭", "shortRx": "4组·留1~2次", "restSec": 120, "restText": "休 2 分钟", "muscles": ["下胸肌", "肱三头肌", "三角肌前束"], "file": "parallel-bar-dips.jpg", "cues": ["双手撑稳沉肩挺胸，躯干略前倾约 20°–30°（越前倾越练胸，越直立越偏三头）。", "屈肘慢放至大臂约与地面平行（胸肩有拉伸感即可，不盲目硬压过深）。", "胸部与三头协同发力推起，顶部不耸肩；每组留 1–2 次力竭余力即可停止。"], "pitfall": "避坑：下放别耸肩、手肘别大幅外翻；太轻松可挂片负重，吃力可用弹力带辅助。"}, {"id": "barbell-bench-press", "order": "02", "name": "杠铃卧推", "en": "Barbell Bench Press", "sets": 5, "repsLabel": "5 × 8", "shortRx": "5×8", "restSec": 150, "restText": "休 2–3 分钟", "muscles": ["胸大肌中束", "三角肌前束", "肱三头肌"], "file": "barbell-bench-press.jpg", "cues": ["肩胛骨收紧下沉贴稳凳面，胸腔挺起微反弓，双脚踩实地面提供稳定支撑。", "握距约 1.5 倍肩宽，大臂与躯干呈 45°–60° 夹角，受控下放轻触下胸（乳头连线）。", "胸部发力沿微斜轨迹推至肩正上方，全程手腕中立垂直地面、别向后折腕。"], "pitfall": "避坑：手肘别完全打开成 90°“T字型”伤肩；大重量务必放保护杆或有人保护。"}, {"id": "incline-dumbbell-press", "order": "03", "name": "上斜哑铃卧推", "en": "Incline Dumbbell Press", "sets": 4, "repsLabel": "4 × 10", "shortRx": "4×10", "restSec": 105, "restText": "休 90 秒–2 分钟", "muscles": ["上胸肌", "三角肌前束", "肱三头肌"], "file": "incline-dumbbell-press.jpg", "cues": ["卧推凳调至约 30° 微上斜（角度太陡会变成练肩），沉肩挺胸稳贴靠背。", "哑铃落于上胸外侧，大臂约 45° 夹角、小臂全程垂直地面，下放充分拉伸上胸。", "呼气向上微向中线收拢推起，顶部不撞哑铃、不圆肩把肩膀往前送。"], "pitfall": "避坑：凳背别调到 45°–60° 大坡度，30° 才能把发力感牢牢锁在上胸。"}, {"id": "cable-chest-fly", "order": "04", "name": "绳索夹胸", "en": "Standing Cable Chest Fly", "sets": 4, "repsLabel": "4 × 15", "shortRx": "4×15", "restSec": 75, "restText": "休 60–90 秒", "muscles": ["胸大肌整体", "胸肌中缝"], "file": "cable-chest-fly.jpg", "cues": ["前后弓步站稳、躯干微前倾并挺胸，双臂微屈锁死手肘角度（像环抱大树）。", "靠胸肌收缩带动双臂画弧向胸前中下侧夹紧，顶点停顿 1 秒挤压胸肌中缝。", "回放时慢控展开至胸肌充分拉长，别被绳索把肩胛骨往后扯到耸肩。"], "pitfall": "避坑：手肘别一屈一伸做成“绳索推举”；选能稳控 15 次的重量，别甩身借力。"}, {"id": "dumbbell-lateral-raise", "order": "05", "name": "哑铃飞鸟（侧平举）", "en": "Dumbbell Lateral Raise", "sets": 4, "repsLabel": "4 × 12", "shortRx": "4×12", "restSec": 60, "restText": "休 60 秒", "muscles": ["三角肌中束"], "file": "dumbbell-lateral-raise.jpg", "cues": ["站直微前倾、主动沉肩锁住斜方肌，沿身体前侧 20°–30°（肩胛平面）向两侧平举。", "用手肘“向远处平推”的感觉抬至大臂平齐或略低于肩，手肘略高于手腕。", "顶点停顿半秒后慢放 2 秒下沉，底部不停顿直接衔接下一次保持张力。"], "pitfall": "避坑：举过头或耸肩借力会全练到斜方肌；宁可用轻重量把中束泵感做透。"}, {"id": "reverse-pec-deck", "order": "06", "name": "反向蝴蝶机", "en": "Reverse Pec Deck Fly", "sets": 4, "repsLabel": "4 × 12", "shortRx": "4×12", "restSec": 60, "restText": "休 60 秒", "muscles": ["三角肌后束", "上背肌群"], "file": "reverse-pec-deck.jpg", "cues": ["调座椅使把手与肩同高，胸口贴稳靠垫，双手握把、手肘微屈固定角度。", "沉肩发力，想象把双手“往两侧最远处画大弧甩开”，打开至大臂与躯干平齐即可。", "顶峰停顿 1 秒挤压肩后侧，慢放还原且配重片不彻底落底撞响。"], "pitfall": "避坑：别死夹两块肩胛骨（会变练背），向两侧拉到与身体平齐最炸后束。"}, {"id": "cable-triceps-pushdown", "order": "07", "name": "绳索下压", "en": "Cable Rope Triceps Pushdown", "sets": 4, "repsLabel": "4 × 12", "shortRx": "4×12", "restSec": 60, "restText": "休 60 秒", "muscles": ["肱三头肌"], "file": "cable-triceps-pushdown.jpg", "cues": ["面对龙门架站稳微俯身，大臂死死贴紧躯干两侧全程锁定不动。", "仅靠肘关节向下压直，到底部顺势将绳索两端向外侧掰开停顿 1 秒挤压三头。", "慢放回到小臂略高于水平（约 90°–100°）即刻再压，大臂不跟着往上飘。"], "pitfall": "避坑：别靠压体重或前后摆动大臂借力；手腕全程保持平直中立。"}, {"id": "hanging-leg-raise", "order": "08", "name": "悬垂举腿", "en": "Hanging Leg Raise", "sets": 4, "repsLabel": "4 × 20", "shortRx": "4×20", "restSec": 60, "restText": "休 60 秒", "muscles": ["腹直肌（下腹核心）", "屈髋肌群"], "file": "hanging-leg-raise.jpg", "cues": ["双手与肩同宽正握单杠，微沉肩收背稳定身体，杜绝前后惯性荡秋千。", "吐气抬腿过水平，并在高点顺势将骨盆向上后倾卷起，真切挤压下腹。", "慢速控制下放；若直腿 20 次过难，可改做悬垂屈膝举腿循序渐进。"], "pitfall": "避坑：只甩腿不卷骨盆只会练酸大腿根；节奏越稳腹肌越炸。"}], "posterFile": "周一-推.jpg"}, {"key": "tue", "dayShort": "周二", "tagShort": "拉", "eyebrow": "PULL DAY · 10 动作 · 共 41 组", "title": "周二｜拉（背 · 下背 · 二头 · 腹）", "sub": "引体向上 5组 · 杠铃划船 4×8 · 高位下拉 4×10 · 坐姿划船 4×10 · 对握高位下拉 4×10 · 宽距坐姿划船 4×10 · 直臂下压 4×15 · 山羊挺身 4×20 · 哑铃弯举 4×10 · 悬垂举腿 4×20", "tip": "拉日容量较高（41 组），前两组先用轻重量高位下拉激活肩胛下沉；划船和下拉感觉小臂先酸时果断上助力带，把刺激牢牢锁在背阔肌；练完充分拉伸背阔肌与下背。", "type": "strength", "exercises": [{"id": "pull-ups", "order": "01", "name": "引体向上", "en": "Wide-Grip Pull-Ups", "sets": 5, "repsLabel": "5组 · 接近力竭", "shortRx": "5组·近力竭", "restSec": 150, "restText": "休 2–3 分钟", "muscles": ["背阔肌", "大圆肌", "肱二头肌"], "file": "pull-ups.jpg", "cues": ["双手略宽于肩正握单杠，起拉前先主动沉肩下压肩胛骨，把胸口微向上挺起。", "想象用两只手肘向下插向肋骨两侧，平稳拉至下巴或上胸接近单杠高度。", "下放 2 秒完全受控伸展背阔肌，底部不泄力甩荡，每组做到接近力竭。"], "pitfall": "避坑：别靠蹬腿甩腰硬蹭下巴；后期力竭做不动可挂弹力带或用助力引体机保质完成。"}, {"id": "barbell-row", "order": "02", "name": "杠铃划船", "en": "Bent-Over Barbell Row", "sets": 4, "repsLabel": "4 × 8", "shortRx": "4×8", "restSec": 120, "restText": "休 2 分钟", "muscles": ["背阔肌", "菱形肌", "中斜方肌"], "file": "barbell-row.jpg", "cues": ["双脚与肩同宽屈髋俯身约 45°，挺胸收紧核心，保持脊柱平直、双膝微屈稳住下盘。", "双手略宽于肩握杠，肘部沿身体两侧向后上方画弧，把杠铃贴腿拉向肚脐/下腹位置。", "顶点夹紧中背停顿 1 秒，再沿原轨迹慢放拉长背部，躯干角度尽量保持稳定。"], "pitfall": "避坑：别站得太直变成耸肩拉、也别弯腰拱背；手拉不住时善用助力带锁住背部发力。"}, {"id": "lat-pulldown", "order": "03", "name": "高位下拉", "en": "Wide-Grip Lat Pulldown", "sets": 4, "repsLabel": "4 × 10", "shortRx": "4×10", "restSec": 90, "restText": "休 90 秒", "muscles": ["背阔肌上外侧", "大圆肌"], "file": "lat-pulldown.jpg", "cues": ["大腿稳稳卡在滚轴下方，躯干微后仰约 10°–15° 挺胸，双手约 1.5 倍肩宽握长杆。", "先沉肩启动，小臂全程垂直地面，用手肘向下向内夹向腰侧，把横杆拉至锁骨上方。", "停顿 1 秒挤压背阔肌外缘，慢放回顶部充分拉长，头部保持中立不往前探。"], "pitfall": "避坑：别大幅向后躺借体重猛拽，也别拉到胸口以下导致肩内旋代偿。"}, {"id": "seated-cable-row", "order": "04", "name": "坐姿划船", "en": "Seated V-Bar Cable Row", "sets": 4, "repsLabel": "4 × 10", "shortRx": "4×10", "restSec": 90, "restText": "休 90 秒", "muscles": ["背阔肌中下部", "中背厚度"], "file": "seated-cable-row.jpg", "cues": ["双脚踩稳踏板、膝盖微屈，腰背挺直坐稳，双手对握窄距 V 把手。", "保持上身稳定不大幅前后摇摆，手肘紧贴身体两侧向后拉，把把手拉向肚脐附近。", "顶点挺胸收紧肩胛骨 1 秒，回放时顺势微前送肩胛充分拉长背阔肌。"], "pitfall": "避坑：别把腰像划龙舟一样前后大幅摇晃；回放时下背始终挺直别弓腰。"}, {"id": "neutral-lat-pulldown", "order": "05", "name": "对握高位下拉", "en": "Close Neutral-Grip Lat Pulldown", "sets": 4, "repsLabel": "4 × 10", "shortRx": "4×10", "restSec": 90, "restText": "休 90 秒", "muscles": ["背阔肌下沿", "肱肌"], "file": "neutral-lat-pulldown.jpg", "cues": ["换用窄距 V 把手（或平行对握杆），掌心相对握稳，大腿卡实滚轴、挺胸微后仰。", "手肘沿身体前侧垂直向下夹向腹部两侧，把把手拉至胸骨中下段。", "相比宽握，这个轨迹能让背阔肌下沿拉伸更长、收缩更深，顶点刻意停顿 1 秒。"], "pitfall": "避坑：别光用小臂硬弯举把手；手指像挂钩一样轻扣，把注意力放在手肘往下压。"}, {"id": "wide-seated-row", "order": "06", "name": "宽距坐姿划船", "en": "Wide-Grip Seated Cable Row", "sets": 4, "repsLabel": "4 × 10", "shortRx": "4×10", "restSec": 90, "restText": "休 90 秒", "muscles": ["上背菱形肌", "中斜方肌", "三角肌后束"], "file": "wide-seated-row.jpg", "cues": ["换用宽距直杆/宽对握杆，坐直挺胸，双手比肩宽正握横杆。", "拉动时手肘外展约 60°–75°（比窄距划船更高），将横杆拉向胸口下沿/上腹位置。", "顶峰用力向中线夹紧两块肩胛骨挤压上背厚度，慢放还原不耸肩。"], "pitfall": "避坑：别把肩膀耸到耳朵旁边；选比窄距划船略轻一点的重量，把上背夹紧做实。"}, {"id": "straight-arm-pulldown", "order": "07", "name": "直臂下压", "en": "Straight-Arm Cable Pulldown", "sets": 4, "repsLabel": "4 × 15", "shortRx": "4×15", "restSec": 60, "restText": "休 60 秒", "muscles": ["背阔肌孤立", "大圆肌"], "file": "straight-arm-pulldown.jpg", "cues": ["高位滑轮挂直杆或粗绳，退后两步俯身约 30°–40°，手臂伸直微屈肘并全程锁死。", "靠背阔肌发力画弧将把手下压至大腿前侧，同时顺势挺胸挤压腋下两侧背阔肌。", "慢速回放到手臂与躯干呈一条直线（充分拉长背阔肌）即停，不耸肩。"], "pitfall": "避坑：千万别屈肘再伸直做成“三头下压”；重量宁轻勿重，专注孤立泵感。"}, {"id": "back-extension", "order": "08", "name": "山羊挺身", "en": "45° Roman Chair Back Extension", "sets": 4, "repsLabel": "4 × 20", "shortRx": "4×20", "restSec": 60, "restText": "休 60 秒", "muscles": ["竖脊肌（下背）", "臀大肌", "腘绳肌"], "file": "back-extension.jpg", "cues": ["调挡板高度至髋骨下方（让上半身可以自由弯折），双脚踩紧脚踏、双手交叉抱胸。", "保持背部自然平直，以髋关节为轴受控向下俯身至约 70°–90°。", "夹臀并收紧下背平稳抬起至身体呈一条直线即停，停顿 1 秒再慢下。"], "pitfall": "避坑：起身高点绝对不要过度向后反弓腰椎！做到身体成直线就够安全且高效。"}, {"id": "dumbbell-curl", "order": "09", "name": "哑铃弯举", "en": "Standing Dumbbell Bicep Curl", "sets": 4, "repsLabel": "4 × 10", "shortRx": "4×10", "restSec": 60, "restText": "休 60 秒", "muscles": ["肱二头肌"], "file": "dumbbell-curl.jpg", "cues": ["站姿收紧核心、双脚与肩同宽，大臂稳稳贴在身体两侧不前后晃动。", "掌心朝前（或从对握旋外至朝上），平稳屈肘举至胸肩高度并顶峰挤压二头肌 1 秒。", "慢放 2 秒回到接近伸直位，全程保持手腕平直不向内过度勾腕。"], "pitfall": "避坑：别靠晃腰甩背借力把哑铃荡上去；大臂一旦往前飘，肩前束就会抢发力。"}, {"id": "hanging-leg-raise", "order": "10", "name": "悬垂举腿", "en": "Hanging Leg Raise", "sets": 4, "repsLabel": "4 × 20", "shortRx": "4×20", "restSec": 60, "restText": "休 60 秒", "muscles": ["腹直肌（下腹核心）", "屈髋肌群"], "file": "hanging-leg-raise.jpg", "cues": ["双手与肩同宽正握单杠，微沉肩收背稳定身体，杜绝前后惯性荡秋千。", "吐气抬腿过水平，并在高点顺势将骨盆向上后倾卷起，真切挤压下腹。", "慢速控制下放；拉日后握力偏累时可戴助力带或借肘托悬垂架完成。"], "pitfall": "避坑：只甩腿不卷骨盆只会练酸大腿根；节奏越稳腹肌越炸。"}], "posterFile": "周二-拉.jpg"}, {"key": "wed", "dayShort": "周三", "tagShort": "腿", "eyebrow": "LEG DAY · 6 动作 · 共 26 组", "title": "周三｜腿（下肢 · 臀腿 · 腹）", "sub": "杠铃深蹲 5×8 · 罗马尼亚硬拉 4×8 · 腿举 4×12 · 腿弯举 4×12 · 提踵 5×20 · 悬垂举腿 4×20", "tip": "练腿前花 5–8 分钟做髋/踝关节动态热身与 2 组空杆深蹲；深蹲与硬拉发力前先吸气鼓腹绷紧核心；腿举顶部绝不锁死膝盖；练完做好大腿前后侧与小腿静态拉伸。", "type": "strength", "exercises": [{"id": "barbell-squat", "order": "01", "name": "杠铃深蹲", "en": "Barbell Back Squat", "sets": 5, "repsLabel": "5 × 8", "shortRx": "5×8", "restSec": 180, "restText": "休 2–3 分钟", "muscles": ["股四头肌", "臀大肌", "核心稳定"], "file": "barbell-squat.jpg", "cues": ["杠铃稳放在上背斜方肌肌肉垫上（不压颈椎骨），双脚略宽于肩、脚尖自然外展 15°–30°。", "下蹲前先吸气鼓腹收紧核心，屈髋屈膝同步下蹲至大腿至少与地面平行，膝盖始终顺着脚尖方向走。", "脚掌踩稳发力推地起身，过最吃力点顺势呼气，全程保持背部平直不塌腰。"], "pitfall": "避坑：别垫脚跟、别膝盖内扣；大重量务必调好深蹲架两侧保护杆。"}, {"id": "romanian-deadlift", "order": "02", "name": "罗马尼亚硬拉", "en": "Romanian Deadlift (RDL)", "sets": 4, "repsLabel": "4 × 8", "shortRx": "4×8", "restSec": 150, "restText": "休 2 分钟", "muscles": ["腘绳肌（大腿后侧）", "臀大肌", "竖脊肌"], "file": "romanian-deadlift.jpg", "cues": ["膝盖保持微屈锁死约 15°，小腿尽量垂直地面，靠“屁股向后推”做髋铰链，别做成深蹲。", "全程挺胸夹紧背阔肌，杠铃紧贴大腿前侧和小腿垂直下滑，不要离身体往前飘。", "下放到大腿后侧明显绷紧拉长（约小腿中上段）即夹臀起身站直，顶部别过度反弓腰。"], "pitfall": "避坑：腰背一弯就立刻减重；杠铃离腿越远，下背代偿越严重。"}, {"id": "leg-press", "order": "03", "name": "腿举", "en": "45° Leg Press", "sets": 4, "repsLabel": "4 × 12", "shortRx": "4×12", "restSec": 120, "restText": "休 90 秒–2 分钟", "muscles": ["股四头肌", "臀大肌"], "file": "leg-press.jpg", "cues": ["整个下背与臀部全程紧贴靠垫，双手紧握两侧把手把自己“钉”在座位上。", "双脚与肩同宽踩稳踏板（偏下多刺激大腿前侧、偏上多带臀），匀速下放至膝角约 90° 且屁股不离开垫子。", "全脚掌发力斜向上蹬起，推到顶部膝盖保持微屈，绝不完全伸直锁死。"], "pitfall": "避坑：下放过深导致屁股卷离靠垫极易伤腰；顶部锁死膝盖是大忌。"}, {"id": "leg-curl", "order": "04", "name": "腿弯举", "en": "Prone / Seated Leg Curl", "sets": 4, "repsLabel": "4 × 12", "shortRx": "4×12", "restSec": 75, "restText": "休 60–90 秒", "muscles": ["腘绳肌（大腿后侧）"], "file": "leg-curl.jpg", "cues": ["调整滚轴卡在脚踝后方跟腱处，膝关节对齐器械转轴；俯卧时髋部死死贴紧软垫。", "用大腿后侧发力将滚轴平稳勾向臀部，顶峰停顿 1 秒充分挤压后侧肌肉。", "回放时慢放 2–3 秒控制离心，不要靠惯性猛甩或借腰部拱起代偿。"], "pitfall": "避坑：发力时屁股别翘离垫子；健身房若有坐姿腿弯举也可直接替换。"}, {"id": "calf-raise", "order": "05", "name": "提踵", "en": "Standing Calf Raise", "sets": 5, "repsLabel": "5 × 20", "shortRx": "5×20", "restSec": 60, "restText": "休 45–60 秒", "muscles": ["腓肠肌", "比目鱼肌"], "file": "calf-raise.jpg", "cues": ["前脚掌稳踩台阶或垫片边缘、脚跟悬空，膝盖保持自然伸直，可双手持哑铃或用提踵机负重。", "下放到最低点充分拉伸小腿并停顿 1 秒，消除跟腱弹性借力。", "主动垫高脚跟至最高点顶峰停顿 1 秒，全程大拇指球发力、避免脚踝外翻。"], "pitfall": "避坑：千万别像装了弹簧一样快速上下弹跳，慢下停顿才真正刺激小腿。"}, {"id": "hanging-leg-raise", "order": "06", "name": "悬垂举腿", "en": "Hanging Leg Raise", "sets": 4, "repsLabel": "4 × 20", "shortRx": "4×20", "restSec": 60, "restText": "休 60 秒", "muscles": ["腹直肌（下腹核心）", "屈髋肌群"], "file": "hanging-leg-raise.jpg", "cues": ["双手与肩同宽正握单杠，微沉肩收背稳定身体，杜绝前后惯性荡秋千。", "吐气抬腿过水平，并在高点顺势将骨盆向上后倾卷起，真切挤压下腹。", "慢速控制下放；若直腿 20 次过难，可改做悬垂屈膝举腿循序渐进。"], "pitfall": "避坑：只甩腿不卷骨盆只会练酸大腿根；节奏越稳腹肌越炸。"}], "posterFile": "周三-腿.jpg"}, {"key": "thu", "dayShort": "周四", "tagShort": "推拉", "eyebrow": "推拉循环 · 推日 8 动作 · 33 组", "title": "周四｜推拉循环", "sub": "按周期轮换推日（8 动作 33 组）或拉日（10 动作 41 组）；打卡进度与周一/周二独立，负重记录自动同步。", "tip": "周四为推拉循环日：例如本周四练推、下周四练拉，保证推拉总容量长期均衡；若周一推胸恢复还偏酸，可一键切到「本周四练拉」。", "type": "cycle"}, {"key": "fri", "dayShort": "周五", "tagShort": "肩臂", "eyebrow": "肩 + 手臂 · 9 动作 · 共 38 组", "title": "周五｜肩 + 手臂（三角肌 · 二三头 · 腹）", "sub": "杠铃推举 5×5 · 哑铃侧平举 5×15 · 俯身飞鸟 4×15 · 反向蝴蝶机 4×12 · 牧师凳弯举 4×10 · 锤式弯举 4×10 · 窄距卧推 4×8 · 面拉 4×15 · 悬垂举腿 4×20", "tip": "杠铃推举 5×5 属于高强度主项，先充分活动肩关节并做 2 组轻重量热身；后面 3 个肩孤立动作（侧平举/俯身飞鸟/反向蝴蝶机）主打慢控泵感；结尾面拉务必做实保护肩袖。", "type": "strength", "exercises": [{"id": "overhead-press", "order": "01", "name": "杠铃推举", "en": "Standing Barbell Overhead Press", "sets": 5, "repsLabel": "5 × 5", "shortRx": "5×5", "restSec": 150, "restText": "休 2–3 分钟", "muscles": ["三角肌前束", "三角肌中束", "肱三头肌", "核心"], "file": "overhead-press.jpg", "cues": ["双脚与肩同宽、夹紧臀部并收紧核心（防塌腰），双手略宽于肩握杠架在锁骨前侧。", "手肘略位于杠铃正前方，吸气憋劲垂直向上推起；杠铃过额头时头顺势微向前“探窗”。", "顶部将杠铃稳稳锁在肩关节正上方，慢控下放回锁骨位置，5×5 专注力量与质量。"], "pitfall": "避坑：推起时别往后仰腰做成“站姿上斜卧推”，臀腹夹紧是护腰关键。"}, {"id": "dumbbell-lateral-raise-fri", "weightKey": "dumbbell-lateral-raise", "order": "02", "name": "哑铃侧平举", "en": "Dumbbell Lateral Raise", "sets": 5, "repsLabel": "5 × 15", "shortRx": "5×15", "restSec": 60, "restText": "休 60 秒", "muscles": ["三角肌中束"], "file": "dumbbell-lateral-raise.jpg", "cues": ["站直微前倾、主动沉肩锁住斜方肌，沿身体前侧 20°–30°（肩胛平面）向两侧平举。", "用手肘“向远处平推”的感觉抬至大臂平齐或略低于肩，手肘略高于手腕。", "5 组 × 15 次主打代谢泵感，慢放 2 秒不停顿衔接下一次，把肩宽轮廓做透。"], "pitfall": "避坑：举过头或耸肩借力会全练到斜方肌；后两组吃力时宁降重也不甩身。"}, {"id": "bent-over-fly", "order": "03", "name": "俯身飞鸟", "en": "Bent-Over Dumbbell Rear Delt Fly", "sets": 4, "repsLabel": "4 × 15", "shortRx": "4×15", "restSec": 60, "restText": "休 60 秒", "muscles": ["三角肌后束", "上背肌群"], "file": "bent-over-fly.jpg", "cues": ["屈髋俯身至上身接近水平（或俯趴在微上斜凳上减腰压），双臂自然下垂微屈肘。", "想象把两个哑铃向两侧“最远处横扫甩开”，而不是往上硬拉，大臂抬至与躯干平齐。", "顶点停顿 1 秒感受肩后侧发酸，慢放还原保持张力。"], "pitfall": "避坑：别用大重量甩背，也别死夹肩胛骨；俯趴上斜凳做更能杜绝借力。"}, {"id": "reverse-pec-deck-fri", "weightKey": "reverse-pec-deck", "order": "04", "name": "反向蝴蝶机", "en": "Reverse Pec Deck Fly", "sets": 4, "repsLabel": "4 × 12", "shortRx": "4×12", "restSec": 60, "restText": "休 60 秒", "muscles": ["三角肌后束", "菱形肌"], "file": "reverse-pec-deck.jpg", "cues": ["调座椅使把手与肩同高，胸口贴稳靠垫，双手握把、手肘微屈固定角度。", "紧接俯身飞鸟做双后束叠加，沉肩向两侧画大弧打开至大臂与躯干平齐。", "顶峰停顿 1 秒挤压后束，慢放还原且配重片不完全落底撞响。"], "pitfall": "避坑：保持沉肩别耸起；若前面俯身飞鸟后束已充血，适当降一格配重保证全程控制。"}, {"id": "preacher-curl", "order": "05", "name": "牧师凳弯举", "en": "Seated EZ-Bar Preacher Curl", "sets": 4, "repsLabel": "4 × 10", "shortRx": "4×10", "restSec": 75, "restText": "休 60–90 秒", "muscles": ["肱二头肌短头", "肱肌"], "file": "preacher-curl.jpg", "cues": ["调好座椅高度，让腋窝稳贴牧师凳上缘、整个大臂后侧平贴斜垫不留缝隙。", "双手握紧曲杆（EZ-Bar），孤立靠二头肌发力弯举至小臂接近垂直（不贴脸泄力）。", "慢放 2–3 秒控制离心下放至手臂接近伸直（留极轻微弯曲护肘）。"], "pitfall": "避坑：下放到底千万别猛砸弹起，极易拉伤二头肌腱；屁股全程稳坐不借力起身。"}, {"id": "hammer-curl", "order": "06", "name": "锤式弯举", "en": "Standing Dumbbell Hammer Curl", "sets": 4, "repsLabel": "4 × 10", "shortRx": "4×10", "restSec": 75, "restText": "休 60–90 秒", "muscles": ["肱肌", "肱桡肌（小臂厚度）", "肱二头肌长头"], "file": "hammer-curl.jpg", "cues": ["站稳收紧核心，双手掌心相对对握哑铃（大拇指朝前），大臂紧贴躯干两侧锁住。", "保持对握姿态垂直向上弯举至哑铃前端接近肩前侧，顶点挤压停顿 1 秒。", "慢放回身体两侧拉长，全程手腕保持中立笔直不弯折。"], "pitfall": "避坑：别靠甩腰借力；把肱肌练厚能直接把二头肌顶得更饱满、手臂更显粗。"}, {"id": "close-grip-bench", "order": "07", "name": "窄距卧推", "en": "Close-Grip Barbell Bench Press", "sets": 4, "repsLabel": "4 × 8", "shortRx": "4×8", "restSec": 120, "restText": "休 2 分钟", "muscles": ["肱三头肌（主力复合）", "内胸肌", "三角肌前束"], "file": "close-grip-bench.jpg", "cues": ["肩胛收紧贴凳，双手握距与肩同宽或略窄一拳（约 30–35cm，不必窄到两手挨在一起）。", "下放时手肘主动内收紧贴肋骨两侧，受控下放轻触下胸偏下缘位置。", "发力向上推直，顶峰刻意绷紧肱三头肌，小臂全程垂直地面不折腕。"], "pitfall": "避坑：握距太窄（两手碰一起）会让手腕和手肘压力剧增，与肩同宽最稳最炸三头。"}, {"id": "face-pull", "order": "08", "name": "面拉", "en": "Cable Rope Face Pull", "sets": 4, "repsLabel": "4 × 15", "shortRx": "4×15", "restSec": 60, "restText": "休 60 秒", "muscles": ["三角肌后束", "肩袖外旋肌群", "中下斜方肌"], "file": "face-pull.jpg", "cues": ["滑轮调至额头/面部同高，双手对握粗绳两端（大拇指朝向自己），退后站稳收核心。", "将绳索拉向眉心/额头方向，同时顺势把绳索向两侧拉开、手腕外旋（像做“双二头展示”）。", "终点手肘略高于或平齐肩部、手背微落后于手肘，停顿 1 秒护肩又练后束。"], "pitfall": "避坑：别用大重量靠后仰体重硬拽；外旋做到位，它是全年防肩伤的王牌动作。"}, {"id": "hanging-leg-raise", "order": "09", "name": "悬垂举腿", "en": "Hanging Leg Raise", "sets": 4, "repsLabel": "4 × 20", "shortRx": "4×20", "restSec": 60, "restText": "休 60 秒", "muscles": ["腹直肌（下腹核心）", "屈髋肌群"], "file": "hanging-leg-raise.jpg", "cues": ["双手与肩同宽正握单杠，微沉肩收背稳定身体，杜绝前后惯性荡秋千。", "吐气抬腿过水平，并在高点顺势将骨盆向上后倾卷起，真切挤压下腹。", "慢速控制下放；手臂练完握力不足时可改用肘托悬垂举腿架收尾。"], "pitfall": "避坑：只甩腿不卷骨盆只会练酸大腿根；节奏越稳腹肌越炸。"}], "posterFile": "周五-肩手臂.jpg"}, {"key": "wknd", "dayShort": "周末", "tagShort": "有氧", "eyebrow": "周末有氧 · 坡度 10 · 55 分钟", "title": "周末｜跑步机坡度有氧", "sub": "跑步机坡度 10 · 速度 5.5 · 55 分钟 · 心率 135-145", "tip": "周末低冲击稳态有氧既能高效刷脂，又能促进下肢血液循环加速肌肉恢复；记得备好饮用水与毛巾，走完花 5 分钟放松小腿与腘绳肌。", "type": "cardio", "posterFile": "周末-坡度有氧.jpg"}], "pushExercises": [{"id": "parallel-bar-dips", "order": "01", "name": "双杠臂屈伸", "en": "Parallel Bar Dips", "sets": 4, "repsLabel": "4组 · 剩1~2次力竭", "shortRx": "4组·留1~2次", "restSec": 120, "restText": "休 2 分钟", "muscles": ["下胸肌", "肱三头肌", "三角肌前束"], "file": "parallel-bar-dips.jpg", "cues": ["双手撑稳沉肩挺胸，躯干略前倾约 20°–30°（越前倾越练胸，越直立越偏三头）。", "屈肘慢放至大臂约与地面平行（胸肩有拉伸感即可，不盲目硬压过深）。", "胸部与三头协同发力推起，顶部不耸肩；每组留 1–2 次力竭余力即可停止。"], "pitfall": "避坑：下放别耸肩、手肘别大幅外翻；太轻松可挂片负重，吃力可用弹力带辅助。"}, {"id": "barbell-bench-press", "order": "02", "name": "杠铃卧推", "en": "Barbell Bench Press", "sets": 5, "repsLabel": "5 × 8", "shortRx": "5×8", "restSec": 150, "restText": "休 2–3 分钟", "muscles": ["胸大肌中束", "三角肌前束", "肱三头肌"], "file": "barbell-bench-press.jpg", "cues": ["肩胛骨收紧下沉贴稳凳面，胸腔挺起微反弓，双脚踩实地面提供稳定支撑。", "握距约 1.5 倍肩宽，大臂与躯干呈 45°–60° 夹角，受控下放轻触下胸（乳头连线）。", "胸部发力沿微斜轨迹推至肩正上方，全程手腕中立垂直地面、别向后折腕。"], "pitfall": "避坑：手肘别完全打开成 90°“T字型”伤肩；大重量务必放保护杆或有人保护。"}, {"id": "incline-dumbbell-press", "order": "03", "name": "上斜哑铃卧推", "en": "Incline Dumbbell Press", "sets": 4, "repsLabel": "4 × 10", "shortRx": "4×10", "restSec": 105, "restText": "休 90 秒–2 分钟", "muscles": ["上胸肌", "三角肌前束", "肱三头肌"], "file": "incline-dumbbell-press.jpg", "cues": ["卧推凳调至约 30° 微上斜（角度太陡会变成练肩），沉肩挺胸稳贴靠背。", "哑铃落于上胸外侧，大臂约 45° 夹角、小臂全程垂直地面，下放充分拉伸上胸。", "呼气向上微向中线收拢推起，顶部不撞哑铃、不圆肩把肩膀往前送。"], "pitfall": "避坑：凳背别调到 45°–60° 大坡度，30° 才能把发力感牢牢锁在上胸。"}, {"id": "cable-chest-fly", "order": "04", "name": "绳索夹胸", "en": "Standing Cable Chest Fly", "sets": 4, "repsLabel": "4 × 15", "shortRx": "4×15", "restSec": 75, "restText": "休 60–90 秒", "muscles": ["胸大肌整体", "胸肌中缝"], "file": "cable-chest-fly.jpg", "cues": ["前后弓步站稳、躯干微前倾并挺胸，双臂微屈锁死手肘角度（像环抱大树）。", "靠胸肌收缩带动双臂画弧向胸前中下侧夹紧，顶点停顿 1 秒挤压胸肌中缝。", "回放时慢控展开至胸肌充分拉长，别被绳索把肩胛骨往后扯到耸肩。"], "pitfall": "避坑：手肘别一屈一伸做成“绳索推举”；选能稳控 15 次的重量，别甩身借力。"}, {"id": "dumbbell-lateral-raise", "order": "05", "name": "哑铃飞鸟（侧平举）", "en": "Dumbbell Lateral Raise", "sets": 4, "repsLabel": "4 × 12", "shortRx": "4×12", "restSec": 60, "restText": "休 60 秒", "muscles": ["三角肌中束"], "file": "dumbbell-lateral-raise.jpg", "cues": ["站直微前倾、主动沉肩锁住斜方肌，沿身体前侧 20°–30°（肩胛平面）向两侧平举。", "用手肘“向远处平推”的感觉抬至大臂平齐或略低于肩，手肘略高于手腕。", "顶点停顿半秒后慢放 2 秒下沉，底部不停顿直接衔接下一次保持张力。"], "pitfall": "避坑：举过头或耸肩借力会全练到斜方肌；宁可用轻重量把中束泵感做透。"}, {"id": "reverse-pec-deck", "order": "06", "name": "反向蝴蝶机", "en": "Reverse Pec Deck Fly", "sets": 4, "repsLabel": "4 × 12", "shortRx": "4×12", "restSec": 60, "restText": "休 60 秒", "muscles": ["三角肌后束", "上背肌群"], "file": "reverse-pec-deck.jpg", "cues": ["调座椅使把手与肩同高，胸口贴稳靠垫，双手握把、手肘微屈固定角度。", "沉肩发力，想象把双手“往两侧最远处画大弧甩开”，打开至大臂与躯干平齐即可。", "顶峰停顿 1 秒挤压肩后侧，慢放还原且配重片不彻底落底撞响。"], "pitfall": "避坑：别死夹两块肩胛骨（会变练背），向两侧拉到与身体平齐最炸后束。"}, {"id": "cable-triceps-pushdown", "order": "07", "name": "绳索下压", "en": "Cable Rope Triceps Pushdown", "sets": 4, "repsLabel": "4 × 12", "shortRx": "4×12", "restSec": 60, "restText": "休 60 秒", "muscles": ["肱三头肌"], "file": "cable-triceps-pushdown.jpg", "cues": ["面对龙门架站稳微俯身，大臂死死贴紧躯干两侧全程锁定不动。", "仅靠肘关节向下压直，到底部顺势将绳索两端向外侧掰开停顿 1 秒挤压三头。", "慢放回到小臂略高于水平（约 90°–100°）即刻再压，大臂不跟着往上飘。"], "pitfall": "避坑：别靠压体重或前后摆动大臂借力；手腕全程保持平直中立。"}, {"id": "hanging-leg-raise", "order": "08", "name": "悬垂举腿", "en": "Hanging Leg Raise", "sets": 4, "repsLabel": "4 × 20", "shortRx": "4×20", "restSec": 60, "restText": "休 60 秒", "muscles": ["腹直肌（下腹核心）", "屈髋肌群"], "file": "hanging-leg-raise.jpg", "cues": ["双手与肩同宽正握单杠，微沉肩收背稳定身体，杜绝前后惯性荡秋千。", "吐气抬腿过水平，并在高点顺势将骨盆向上后倾卷起，真切挤压下腹。", "慢速控制下放；若直腿 20 次过难，可改做悬垂屈膝举腿循序渐进。"], "pitfall": "避坑：只甩腿不卷骨盆只会练酸大腿根；节奏越稳腹肌越炸。"}], "pullExercises": [{"id": "pull-ups", "order": "01", "name": "引体向上", "en": "Wide-Grip Pull-Ups", "sets": 5, "repsLabel": "5组 · 接近力竭", "shortRx": "5组·近力竭", "restSec": 150, "restText": "休 2–3 分钟", "muscles": ["背阔肌", "大圆肌", "肱二头肌"], "file": "pull-ups.jpg", "cues": ["双手略宽于肩正握单杠，起拉前先主动沉肩下压肩胛骨，把胸口微向上挺起。", "想象用两只手肘向下插向肋骨两侧，平稳拉至下巴或上胸接近单杠高度。", "下放 2 秒完全受控伸展背阔肌，底部不泄力甩荡，每组做到接近力竭。"], "pitfall": "避坑：别靠蹬腿甩腰硬蹭下巴；后期力竭做不动可挂弹力带或用助力引体机保质完成。"}, {"id": "barbell-row", "order": "02", "name": "杠铃划船", "en": "Bent-Over Barbell Row", "sets": 4, "repsLabel": "4 × 8", "shortRx": "4×8", "restSec": 120, "restText": "休 2 分钟", "muscles": ["背阔肌", "菱形肌", "中斜方肌"], "file": "barbell-row.jpg", "cues": ["双脚与肩同宽屈髋俯身约 45°，挺胸收紧核心，保持脊柱平直、双膝微屈稳住下盘。", "双手略宽于肩握杠，肘部沿身体两侧向后上方画弧，把杠铃贴腿拉向肚脐/下腹位置。", "顶点夹紧中背停顿 1 秒，再沿原轨迹慢放拉长背部，躯干角度尽量保持稳定。"], "pitfall": "避坑：别站得太直变成耸肩拉、也别弯腰拱背；手拉不住时善用助力带锁住背部发力。"}, {"id": "lat-pulldown", "order": "03", "name": "高位下拉", "en": "Wide-Grip Lat Pulldown", "sets": 4, "repsLabel": "4 × 10", "shortRx": "4×10", "restSec": 90, "restText": "休 90 秒", "muscles": ["背阔肌上外侧", "大圆肌"], "file": "lat-pulldown.jpg", "cues": ["大腿稳稳卡在滚轴下方，躯干微后仰约 10°–15° 挺胸，双手约 1.5 倍肩宽握长杆。", "先沉肩启动，小臂全程垂直地面，用手肘向下向内夹向腰侧，把横杆拉至锁骨上方。", "停顿 1 秒挤压背阔肌外缘，慢放回顶部充分拉长，头部保持中立不往前探。"], "pitfall": "避坑：别大幅向后躺借体重猛拽，也别拉到胸口以下导致肩内旋代偿。"}, {"id": "seated-cable-row", "order": "04", "name": "坐姿划船", "en": "Seated V-Bar Cable Row", "sets": 4, "repsLabel": "4 × 10", "shortRx": "4×10", "restSec": 90, "restText": "休 90 秒", "muscles": ["背阔肌中下部", "中背厚度"], "file": "seated-cable-row.jpg", "cues": ["双脚踩稳踏板、膝盖微屈，腰背挺直坐稳，双手对握窄距 V 把手。", "保持上身稳定不大幅前后摇摆，手肘紧贴身体两侧向后拉，把把手拉向肚脐附近。", "顶点挺胸收紧肩胛骨 1 秒，回放时顺势微前送肩胛充分拉长背阔肌。"], "pitfall": "避坑：别把腰像划龙舟一样前后大幅摇晃；回放时下背始终挺直别弓腰。"}, {"id": "neutral-lat-pulldown", "order": "05", "name": "对握高位下拉", "en": "Close Neutral-Grip Lat Pulldown", "sets": 4, "repsLabel": "4 × 10", "shortRx": "4×10", "restSec": 90, "restText": "休 90 秒", "muscles": ["背阔肌下沿", "肱肌"], "file": "neutral-lat-pulldown.jpg", "cues": ["换用窄距 V 把手（或平行对握杆），掌心相对握稳，大腿卡实滚轴、挺胸微后仰。", "手肘沿身体前侧垂直向下夹向腹部两侧，把把手拉至胸骨中下段。", "相比宽握，这个轨迹能让背阔肌下沿拉伸更长、收缩更深，顶点刻意停顿 1 秒。"], "pitfall": "避坑：别光用小臂硬弯举把手；手指像挂钩一样轻扣，把注意力放在手肘往下压。"}, {"id": "wide-seated-row", "order": "06", "name": "宽距坐姿划船", "en": "Wide-Grip Seated Cable Row", "sets": 4, "repsLabel": "4 × 10", "shortRx": "4×10", "restSec": 90, "restText": "休 90 秒", "muscles": ["上背菱形肌", "中斜方肌", "三角肌后束"], "file": "wide-seated-row.jpg", "cues": ["换用宽距直杆/宽对握杆，坐直挺胸，双手比肩宽正握横杆。", "拉动时手肘外展约 60°–75°（比窄距划船更高），将横杆拉向胸口下沿/上腹位置。", "顶峰用力向中线夹紧两块肩胛骨挤压上背厚度，慢放还原不耸肩。"], "pitfall": "避坑：别把肩膀耸到耳朵旁边；选比窄距划船略轻一点的重量，把上背夹紧做实。"}, {"id": "straight-arm-pulldown", "order": "07", "name": "直臂下压", "en": "Straight-Arm Cable Pulldown", "sets": 4, "repsLabel": "4 × 15", "shortRx": "4×15", "restSec": 60, "restText": "休 60 秒", "muscles": ["背阔肌孤立", "大圆肌"], "file": "straight-arm-pulldown.jpg", "cues": ["高位滑轮挂直杆或粗绳，退后两步俯身约 30°–40°，手臂伸直微屈肘并全程锁死。", "靠背阔肌发力画弧将把手下压至大腿前侧，同时顺势挺胸挤压腋下两侧背阔肌。", "慢速回放到手臂与躯干呈一条直线（充分拉长背阔肌）即停，不耸肩。"], "pitfall": "避坑：千万别屈肘再伸直做成“三头下压”；重量宁轻勿重，专注孤立泵感。"}, {"id": "back-extension", "order": "08", "name": "山羊挺身", "en": "45° Roman Chair Back Extension", "sets": 4, "repsLabel": "4 × 20", "shortRx": "4×20", "restSec": 60, "restText": "休 60 秒", "muscles": ["竖脊肌（下背）", "臀大肌", "腘绳肌"], "file": "back-extension.jpg", "cues": ["调挡板高度至髋骨下方（让上半身可以自由弯折），双脚踩紧脚踏、双手交叉抱胸。", "保持背部自然平直，以髋关节为轴受控向下俯身至约 70°–90°。", "夹臀并收紧下背平稳抬起至身体呈一条直线即停，停顿 1 秒再慢下。"], "pitfall": "避坑：起身高点绝对不要过度向后反弓腰椎！做到身体成直线就够安全且高效。"}, {"id": "dumbbell-curl", "order": "09", "name": "哑铃弯举", "en": "Standing Dumbbell Bicep Curl", "sets": 4, "repsLabel": "4 × 10", "shortRx": "4×10", "restSec": 60, "restText": "休 60 秒", "muscles": ["肱二头肌"], "file": "dumbbell-curl.jpg", "cues": ["站姿收紧核心、双脚与肩同宽，大臂稳稳贴在身体两侧不前后晃动。", "掌心朝前（或从对握旋外至朝上），平稳屈肘举至胸肩高度并顶峰挤压二头肌 1 秒。", "慢放 2 秒回到接近伸直位，全程保持手腕平直不向内过度勾腕。"], "pitfall": "避坑：别靠晃腰甩背借力把哑铃荡上去；大臂一旦往前飘，肩前束就会抢发力。"}, {"id": "hanging-leg-raise", "order": "10", "name": "悬垂举腿", "en": "Hanging Leg Raise", "sets": 4, "repsLabel": "4 × 20", "shortRx": "4×20", "restSec": 60, "restText": "休 60 秒", "muscles": ["腹直肌（下腹核心）", "屈髋肌群"], "file": "hanging-leg-raise.jpg", "cues": ["双手与肩同宽正握单杠，微沉肩收背稳定身体，杜绝前后惯性荡秋千。", "吐气抬腿过水平，并在高点顺势将骨盆向上后倾卷起，真切挤压下腹。", "慢速控制下放；拉日后握力偏累时可戴助力带或借肘托悬垂架完成。"], "pitfall": "避坑：只甩腿不卷骨盆只会练酸大腿根；节奏越稳腹肌越炸。"}], "cardio": {"id": "incline-treadmill", "name": "跑步机坡度快走", "en": "Incline Treadmill Power Walking", "file": "incline-treadmill.jpg", "prescription": "坡度10 · 55分钟", "muscles": ["低冲击有氧燃脂", "心肺耐力", "臀腿主动恢复"], "restText": "心率 135–145 bpm", "items": [{"id": "incline", "title": "跑步机坡度 10", "sub": "保持 10% 上坡角度，低冲击高燃脂", "badge": "坡度 10"}, {"id": "speed", "title": "速度 5.5", "sub": "稳态快走 5.5 km/h（不必跑起来）", "badge": "5.5 km/h"}, {"id": "duration", "title": "55 分钟", "sub": "前 3 分钟慢速热身，后 2 分钟降坡冷身", "badge": "55 分钟"}, {"id": "hr", "title": "心率 135-145", "sub": "稳在黄金有氧区间，微喘但能说短句", "badge": "135–145"}], "cues": ["上身保持自然微前倾顺应坡度、核心轻收、双臂随步频自然摆动，千万别死抓扶手。", "前 3 分钟可从坡度 5 / 速度 4.5 渐进升到坡度 10 / 速度 5.5，让心率平顺进入 135–145。", "全程用鼻子吸气、嘴巴缓慢吐气保持节奏，结束前最后 2 分钟降坡降速冷身，再拉伸小腿与臀肌。"], "pitfall": "避坑：双手撑在或挂在扶手上会让热量消耗直接掉一半且容易驼背；心率超 150 时先微降速度到 5.0–5.2，优先保住坡度 10。"}, "images": {"parallel-bar-dips.jpg": "images/parallel-bar-dips.jpg", "barbell-bench-press.jpg": "images/barbell-bench-press.jpg", "incline-dumbbell-press.jpg": "images/incline-dumbbell-press.jpg", "cable-chest-fly.jpg": "images/cable-chest-fly.jpg", "dumbbell-lateral-raise.jpg": "images/dumbbell-lateral-raise.jpg", "reverse-pec-deck.jpg": "images/reverse-pec-deck.jpg", "cable-triceps-pushdown.jpg": "images/cable-triceps-pushdown.jpg", "hanging-leg-raise.jpg": "images/hanging-leg-raise.jpg", "barbell-squat.jpg": "images/barbell-squat.jpg", "romanian-deadlift.jpg": "images/romanian-deadlift.jpg", "leg-press.jpg": "images/leg-press.jpg", "leg-curl.jpg": "images/leg-curl.jpg", "calf-raise.jpg": "images/calf-raise.jpg", "pull-ups.jpg": "images/pull-ups.jpg", "barbell-row.jpg": "images/barbell-row.jpg", "lat-pulldown.jpg": "images/lat-pulldown.jpg", "seated-cable-row.jpg": "images/seated-cable-row.jpg", "neutral-lat-pulldown.jpg": "images/neutral-lat-pulldown.jpg", "wide-seated-row.jpg": "images/wide-seated-row.jpg", "straight-arm-pulldown.jpg": "images/straight-arm-pulldown.jpg", "back-extension.jpg": "images/back-extension.jpg", "dumbbell-curl.jpg": "images/dumbbell-curl.jpg", "overhead-press.jpg": "images/overhead-press.jpg", "bent-over-fly.jpg": "images/bent-over-fly.jpg", "preacher-curl.jpg": "images/preacher-curl.jpg", "hammer-curl.jpg": "images/hammer-curl.jpg", "close-grip-bench.jpg": "images/close-grip-bench.jpg", "face-pull.jpg": "images/face-pull.jpg", "incline-treadmill.jpg": "images/incline-treadmill.jpg"}, "offline": false};
+    const STORAGE_KEY = 'weekly_workout_plan_v1';
+
+    function detectTodayKey() {
+      const d = new Date().getDay();
+      if (d === 1) return 'mon';
+      if (d === 2) return 'tue';
+      if (d === 3) return 'wed';
+      if (d === 4) return 'thu';
+      if (d === 5) return 'fri';
+      return 'wknd';
+    }
+    const TODAY_KEY = detectTodayKey();
+
+    let state = {
+      activeDay: TODAY_KEY,
+      thuMode: 'push',
+      sets: {},
+      weights: {},
+      cardio: [false, false, false, false]
+    };
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        state = {
+          activeDay: parsed.activeDay || TODAY_KEY,
+          thuMode: parsed.thuMode === 'pull' ? 'pull' : 'push',
+          sets: parsed.sets && typeof parsed.sets === 'object' ? parsed.sets : {},
+          weights: parsed.weights && typeof parsed.weights === 'object' ? parsed.weights : {},
+          cardio: Array.isArray(parsed.cardio) && parsed.cardio.length === 4 ? parsed.cardio : [false, false, false, false]
+        };
+      }
+    } catch (e) {}
+
+    // Allow direct deep-link via hash (#mon, #tue, #wed, #thu, #fri, #wknd)
+    const hashKey = location.hash.replace('#', '');
+    if (DATA.days.some(d => d.key === hashKey)) {
+      state.activeDay = hashKey;
+    }
+
+    // Show local handoff bar only on local/LAN HTTP previews
+    const handoffEl = document.getElementById('localHandoff');
+    if (handoffEl && /^(127\.|localhost|192\.168\.|10\.|172\.)/.test(location.hostname)) {
+      handoffEl.style.display = 'block';
+    }
+
+    let onlyUndone = false;
+    let lbIndex = 0;
+    let lbItems = [];
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 2100);
+    }
+
+    function getDayDef(key) {
+      return DATA.days.find(d => d.key === key) || DATA.days[0];
+    }
+
+    function getScopeKey(dayKey) {
+      return dayKey === 'thu' ? ('thu_' + state.thuMode) : dayKey;
+    }
+
+    function getDayExercises(dayKey) {
+      const def = getDayDef(dayKey);
+      if (def.type === 'cycle') {
+        return state.thuMode === 'pull' ? DATA.pullExercises : DATA.pushExercises;
+      }
+      if (def.type === 'strength') return def.exercises;
+      return [];
+    }
+
+    function getSetKey(scopeKey, exId) {
+      return scopeKey + '__' + exId;
+    }
+
+    function getWeightKey(ex) {
+      return ex.weightKey || ex.id;
+    }
+
+    function getSetArr(scopeKey, ex) {
+      const k = getSetKey(scopeKey, ex.id);
+      const a = state.sets[k];
+      return (Array.isArray(a) && a.length === ex.sets) ? a.slice() : Array(ex.sets).fill(false);
+    }
+
+    function getDayProgress(dayKey) {
+      const def = getDayDef(dayKey);
+      if (def.type === 'cardio') {
+        const done = state.cardio.filter(Boolean).length;
+        const total = DATA.cardio.items.length;
+        return {
+          doneItems: done, totalItems: total,
+          doneSets: done, totalSets: total,
+          pct: Math.round((done / total) * 100),
+          completed: done === total
+        };
+      }
+      const exList = getDayExercises(dayKey);
+      const scope = getScopeKey(dayKey);
+      let doneItems = 0, doneSets = 0, totalSets = 0;
+      exList.forEach(ex => {
+        const arr = getSetArr(scope, ex);
+        const cnt = arr.filter(Boolean).length;
+        totalSets += ex.sets;
+        doneSets += cnt;
+        if (cnt === ex.sets) doneItems++;
+      });
+      return {
+        doneItems, totalItems: exList.length,
+        doneSets, totalSets,
+        pct: totalSets ? Math.round((doneSets / totalSets) * 100) : 0,
+        completed: exList.length > 0 && doneItems === exList.length
+      };
+    }
+
+    function getImgSrc(file) {
+      return DATA.images[file] || ('images/' + file);
+    }
+
+    function renderWeekBar() {
+      const bar = document.getElementById('weekBar');
+      let completedDays = 0;
+      bar.innerHTML = DATA.days.map(d => {
+        const p = getDayProgress(d.key);
+        if (p.completed) completedDays++;
+        const statText = p.completed ? '✓完成' : (p.doneItems + '/' + p.totalItems);
+        const tag = d.key === 'thu' ? (state.thuMode === 'pull' ? '循环拉' : '循环推') : d.tagShort;
+        const cls = [
+          'day-tab',
+          state.activeDay === d.key ? 'active' : '',
+          p.completed ? 'day-done' : '',
+          TODAY_KEY === d.key ? 'is-today' : ''
+        ].filter(Boolean).join(' ');
+        return '<button type="button" class="' + cls + '" data-day="' + d.key + '">' +
+          '<span class="dt-day">' + d.dayShort + '</span>' +
+          '<span class="dt-tag">' + tag + '</span>' +
+          '<span class="dt-stat">' + statText + '</span>' +
+        '</button>';
+      }).join('');
+      document.getElementById('weekBadge').textContent = '本周 ' + completedDays + '/6 天';
+    }
+
+    function renderHeroAndCycle() {
+      const def = getDayDef(state.activeDay);
+      const p = getDayProgress(state.activeDay);
+      const cycleBar = document.getElementById('cycleBar');
+
+      if (def.key === 'thu') {
+        cycleBar.classList.add('show');
+        cycleBar.querySelectorAll('.cycle-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.cycle === state.thuMode);
+        });
+        if (state.thuMode === 'pull') {
+          document.getElementById('heroEyebrow').textContent = '推拉循环 · 拉日 10 动作 · 41 组';
+          document.getElementById('heroTitle').textContent = '周四｜循环拉（背 · 下背 · 二头 · 腹）';
+          document.getElementById('heroSub').textContent = getDayDef('tue').sub;
+        } else {
+          document.getElementById('heroEyebrow').textContent = '推拉循环 · 推日 8 动作 · 33 组';
+          document.getElementById('heroTitle').textContent = '周四｜循环推（胸 · 肩 · 三头 · 腹）';
+          document.getElementById('heroSub').textContent = getDayDef('mon').sub;
+        }
+      } else {
+        cycleBar.classList.remove('show');
+        document.getElementById('heroEyebrow').textContent = def.eyebrow;
+        document.getElementById('heroTitle').textContent = def.title;
+        document.getElementById('heroSub').textContent = def.sub;
+      }
+
+      if (def.type === 'cardio') {
+        document.getElementById('statDone').textContent = '已完成 ' + p.doneItems + '/' + p.totalItems + ' 项达标';
+      } else {
+        document.getElementById('statDone').textContent = '已完成 ' + p.doneItems + '/' + p.totalItems + ' 项 · ' + p.doneSets + '/' + p.totalSets + ' 组';
+      }
+      document.getElementById('statPct').textContent = p.pct + '%';
+      document.getElementById('progFill').style.width = p.pct + '%';
+      document.getElementById('footerTipText').textContent = def.tip;
+    }
+
+    function renderQuickNav() {
+      const nav = document.getElementById('quickNav');
+      const def = getDayDef(state.activeDay);
+      if (def.type === 'cardio') {
+        nav.style.display = 'none';
+        nav.innerHTML = '';
+        return;
+      }
+      nav.style.display = 'flex';
+      const exList = getDayExercises(state.activeDay);
+      const scope = getScopeKey(state.activeDay);
+      const filterChip = '<button type="button" class="q-chip filter-chip' + (onlyUndone ? ' on' : '') + '" id="filterBtn">' + (onlyUndone ? '显示全部' : '只看未完成') + '</button>';
+      const items = exList.map(ex => {
+        const arr = getSetArr(scope, ex);
+        const done = arr.every(Boolean);
+        return '<a class="q-chip' + (done ? ' done' : '') + '" href="#card-' + ex.id + '"><strong>' + ex.order + '</strong> ' + ex.name + ' <span>' + ex.shortRx + '</span></a>';
+      }).join('');
+      nav.innerHTML = filterChip + items;
+    }
+
+    function renderStrengthCards() {
+      const grid = document.getElementById('cardsGrid');
+      const exList = getDayExercises(state.activeDay);
+      const scope = getScopeKey(state.activeDay);
+
+      lbItems = exList.map(ex => ({
+        src: getImgSrc(ex.file),
+        title: ex.order + ' · ' + ex.name + '（' + ex.repsLabel + '）',
+        sub: ex.en + ' · ' + ex.muscles.join(' / ')
+      }));
+
+      let visibleCount = 0;
+      const html = exList.map((ex, idx) => {
+        const arr = getSetArr(scope, ex);
+        const cnt = arr.filter(Boolean).length;
+        const ok = cnt === ex.sets;
+        const hide = onlyUndone && ok;
+        if (!hide) visibleCount++;
+        const wk = getWeightKey(ex);
+        const wVal = (state.weights[wk] || '').replace(/"/g, '&quot;');
+        const [pitTitle, pitBody] = ex.pitfall.split('：');
+
+        const musclesHtml = ex.muscles.map(m => '<span class="tag muscle">' + m + '</span>').join('');
+        const setBtns = arr.map((done, i) =>
+          '<button type="button" class="set-btn' + (done ? ' done' : '') + '" data-ex="' + ex.id + '" data-set="' + i + '">' +
+            (done ? ('✓ 第' + (i + 1) + '组') : ('第' + (i + 1) + '组')) +
+          '</button>'
+        ).join('');
+        const cuesHtml = ex.cues.map(c => '<li>' + c + '</li>').join('');
+
+        return '<article class="card' + (ok ? ' done' : '') + (hide ? ' hidden-done' : '') + '" id="card-' + ex.id + '">' +
+          '<div class="media" data-lightbox="' + idx + '">' +
+            '<img src="' + getImgSrc(ex.file) + '" alt="' + ex.name + '动作示范图" />' +
+            '<span class="order-badge">' + (ok ? '✓ 已完成' : ('动作 ' + ex.order)) + '</span>' +
+            '<span class="zoom-hint">点图放大</span>' +
+          '</div>' +
+          '<div class="card-body">' +
+            '<div class="card-head">' +
+              '<div class="title-wrap">' +
+                '<input type="checkbox" class="main-cb" data-toggle-ex="' + ex.id + '" aria-label="完成' + ex.name + '"' + (ok ? ' checked' : '') + ' />' +
+                '<div>' +
+                  '<h2 class="card-title">' + ex.name + '</h2>' +
+                  '<div class="card-en">' + ex.en + '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="prescription">' + ex.repsLabel + '</div>' +
+            '</div>' +
+            '<div class="tags-row">' + musclesHtml + '<span class="tag rest">' + ex.restText + '</span></div>' +
+            '<div class="sets-box">' +
+              '<div class="sets-header">' +
+                '<span class="sets-label">分组打卡（' + cnt + ' / ' + ex.sets + ' 组）</span>' +
+                '<label class="weight-wrap">负重 <input class="weight-input" type="text" inputmode="decimal" data-weight-key="' + wk + '" value="' + wVal + '" placeholder="kg" /></label>' +
+              '</div>' +
+              '<div class="sets-pills">' + setBtns +
+                '<button type="button" class="rest-trigger" data-start-rest="' + ex.restSec + '">⏱ 休' + ex.restSec + 's</button>' +
+              '</div>' +
+            '</div>' +
+            '<ul class="cues">' + cuesHtml + '</ul>' +
+            '<div class="pitfall"><strong>' + pitTitle + '：</strong>' + pitBody + '</div>' +
+          '</div>' +
+        '</article>';
+      }).join('');
+
+      if (visibleCount === 0 && onlyUndone) {
+        grid.innerHTML = html + '<div class="empty-done">🎉 今日动作已全部打卡完成！点击上方「显示全部」可回顾动作明细</div>';
+      } else {
+        grid.innerHTML = html;
+      }
+    }
+
+    // Weekend 55-min cardio timer state
+    let cardioPreset = 55 * 60;
+    let cardioRemain = 55 * 60;
+    let cardioInterval = null;
+
+    function fmtMMSS(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+    }
+
+    function drawCardioClock() {
+      const clk = document.getElementById('cardioClock');
+      const btn = document.getElementById('cardioToggle');
+      if (!clk || !btn) return;
+      clk.textContent = fmtMMSS(cardioRemain);
+      clk.classList.toggle('running', !!cardioInterval);
+      clk.classList.toggle('zero', cardioRemain === 0);
+      btn.textContent = cardioInterval ? '暂停' : (cardioRemain === 0 ? '重新开始' : '开始计时');
+    }
+
+    function stopCardioTimer() {
+      if (cardioInterval) { clearInterval(cardioInterval); cardioInterval = null; }
+      drawCardioClock();
+    }
+
+    function startCardioTimer() {
+      if (cardioRemain <= 0) cardioRemain = cardioPreset;
+      if (cardioInterval) return;
+      cardioInterval = setInterval(() => {
+        cardioRemain--;
+        if (cardioRemain <= 0) {
+          cardioRemain = 0;
+          stopCardioTimer();
+          chime();
+          showToast('🎉 55 分钟有氧完成！记得降坡冷身 2 分钟');
+          return;
+        }
+        drawCardioClock();
+      }, 1000);
+      drawCardioClock();
+    }
+
+    function renderCardioCard() {
+      const grid = document.getElementById('cardsGrid');
+      const c = DATA.cardio;
+      const allDone = state.cardio.every(Boolean);
+      const [pitTitle, pitBody] = c.pitfall.split('：');
+
+      lbItems = [{
+        src: getImgSrc(c.file),
+        title: '周末有氧 · ' + c.name + '（坡度10 · 速度5.5 · 55分钟）',
+        sub: c.en + ' · 心率 135-145 bpm'
+      }];
+
+      const musclesHtml = c.muscles.map(m => '<span class="tag muscle">' + m + '</span>').join('');
+      const tilesHtml = c.items.map((it, idx) => {
+        const checked = !!state.cardio[idx];
+        return '<button type="button" class="cardio-tile' + (checked ? ' done' : '') + '" data-cardio-idx="' + idx + '">' +
+          '<div class="ct-top">' +
+            '<span class="ct-check">' + (checked ? '✓' : '') + '</span>' +
+            '<span class="ct-badge">' + it.badge + '</span>' +
+          '</div>' +
+          '<div class="ct-title">' + it.title + '</div>' +
+          '<div class="ct-sub">' + it.sub + '</div>' +
+        '</button>';
+      }).join('');
+      const cuesHtml = c.cues.map(q => '<li>' + q + '</li>').join('');
+
+      grid.innerHTML =
+        '<article class="card cardio-card' + (allDone ? ' done' : '') + '" id="card-cardio">' +
+          '<div class="media" data-lightbox="0">' +
+            '<img src="' + getImgSrc(c.file) + '" alt="' + c.name + '示范图" />' +
+            '<span class="order-badge">' + (allDone ? '✓ 已完成' : '周末有氧') + '</span>' +
+            '<span class="zoom-hint">点图放大</span>' +
+          '</div>' +
+          '<div class="card-body">' +
+            '<div class="card-head">' +
+              '<div class="title-wrap">' +
+                '<input type="checkbox" class="main-cb" id="cardioAllCb" aria-label="完成全部有氧目标"' + (allDone ? ' checked' : '') + ' />' +
+                '<div>' +
+                  '<h2 class="card-title">' + c.name + '</h2>' +
+                  '<div class="card-en">' + c.en + '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="prescription">' + c.prescription + '</div>' +
+            '</div>' +
+            '<div class="tags-row">' + musclesHtml + '<span class="tag rest">' + c.restText + '</span></div>' +
+            '<div class="cardio-grid">' + tilesHtml + '</div>' +
+            '<div class="cardio-timer-box">' +
+              '<div>' +
+                '<div class="cardio-clock" id="cardioClock">' + fmtMMSS(cardioRemain) + '</div>' +
+                '<div class="cardio-clock-sub">坡度 10 · 速度 5.5 · 目标心率 135–145</div>' +
+              '</div>' +
+              '<div class="cardio-ctrl">' +
+                '<button type="button" class="c-btn" data-cmin="30">30分</button>' +
+                '<button type="button" class="c-btn" data-cmin="45">45分</button>' +
+                '<button type="button" class="c-btn" data-cmin="55">55分</button>' +
+                '<button type="button" class="c-btn primary" id="cardioToggle">开始计时</button>' +
+                '<button type="button" class="c-btn" id="cardioReset">重置</button>' +
+              '</div>' +
+            '</div>' +
+            '<ul class="cues">' + cuesHtml + '</ul>' +
+            '<div class="pitfall"><strong>' + pitTitle + '：</strong>' + pitBody + '</div>' +
+          '</div>' +
+        '</article>';
+      drawCardioClock();
+    }
+
+    function renderAll() {
+      renderWeekBar();
+      renderHeroAndCycle();
+      renderQuickNav();
+      const def = getDayDef(state.activeDay);
+      if (def.type === 'cardio') {
+        renderCardioCard();
+      } else {
+        renderStrengthCards();
+      }
+    }
+
+    // Lightbox helpers
+    function openLightbox(index) {
+      if (!lbItems.length) return;
+      lbIndex = (index + lbItems.length) % lbItems.length;
+      const item = lbItems[lbIndex];
+      document.getElementById('lbImg').src = item.src;
+      document.getElementById('lbCap').textContent = item.title;
+      document.getElementById('lbSub').textContent = item.sub;
+      document.getElementById('lbPrev').style.display = lbItems.length > 1 ? 'inline-block' : 'none';
+      document.getElementById('lbNext').style.display = lbItems.length > 1 ? 'inline-block' : 'none';
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+
+    document.getElementById('lbPrev').addEventListener('click', () => openLightbox(lbIndex - 1));
+    document.getElementById('lbNext').addEventListener('click', () => openLightbox(lbIndex + 1));
+    document.getElementById('lbClose').addEventListener('click', closeLightbox);
+    document.getElementById('lightbox').addEventListener('click', e => {
+      if (e.target.id === 'lightbox') closeLightbox();
+    });
+    document.addEventListener('keydown', e => {
+      if (!document.getElementById('lightbox').classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') openLightbox(lbIndex - 1);
+      if (e.key === 'ArrowRight') openLightbox(lbIndex + 1);
+    });
+
+    // Copy WeChat check-in report
+    function buildShareText() {
+      const def = getDayDef(state.activeDay);
+      const p = getDayProgress(state.activeDay);
+      const now = new Date();
+      const dateStr = (now.getMonth() + 1) + '/' + now.getDate();
+      if (def.type === 'cardio') {
+        const lines = DATA.cardio.items.map((it, i) => (state.cardio[i] ? '✅ ' : '⬜ ') + it.title);
+        return '🏃 训练打卡 · ' + def.title + '（' + dateStr + '）\n完成度：' + p.pct + '%（' + p.doneItems + '/' + p.totalItems + '项）\n' + lines.join('\n');
+      }
+      const title = def.key === 'thu'
+        ? (state.thuMode === 'pull' ? '周四｜推拉循环（拉）' : '周四｜推拉循环（推）')
+        : def.title;
+      const exList = getDayExercises(state.activeDay);
+      const scope = getScopeKey(state.activeDay);
+      const lines = exList.map(ex => {
+        const arr = getSetArr(scope, ex);
+        const cnt = arr.filter(Boolean).length;
+        const wk = getWeightKey(ex);
+        const w = state.weights[wk] ? (' · ' + state.weights[wk] + 'kg') : '';
+        const icon = cnt === ex.sets ? '✅' : (cnt > 0 ? '🟠' : '⬜');
+        return icon + ' ' + ex.name + '（' + cnt + '/' + ex.sets + '组' + w + '）';
+      });
+      return '💪 训练打卡 · ' + title + '（' + dateStr + '）\n完成度：' + p.pct + '%（' + p.doneSets + '/' + p.totalSets + '组）\n' + lines.join('\n');
+    }
+
+    document.getElementById('shareBtn').addEventListener('click', () => {
+      const txt = buildShareText();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast('✓ 已复制今日微信打卡战报')).catch(() => fallbackCopy(txt));
+      } else {
+        fallbackCopy(txt);
+      }
+    });
+    function fallbackCopy(txt) {
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('✓ 已复制今日微信打卡战报'); }
+      catch (e) { showToast('请长按手动复制'); }
+      document.body.removeChild(ta);
+    }
+
+    // Two-tap non-blocking reset (works cleanly inside WeChat WebView)
+    let resetArmTimer = null;
+    const resetBtn = document.getElementById('resetBtn');
+    resetBtn.addEventListener('click', () => {
+      if (!resetBtn.classList.contains('confirming')) {
+        resetBtn.classList.add('confirming');
+        resetBtn.textContent = '再点确认清空';
+        clearTimeout(resetArmTimer);
+        resetArmTimer = setTimeout(() => {
+          resetBtn.classList.remove('confirming');
+          resetBtn.textContent = '清空今日';
+        }, 3500);
+        return;
+      }
+      clearTimeout(resetArmTimer);
+      resetBtn.classList.remove('confirming');
+      resetBtn.textContent = '清空今日';
+      const def = getDayDef(state.activeDay);
+      if (def.type === 'cardio') {
+        state.cardio = [false, false, false, false];
+      } else {
+        const scope = getScopeKey(state.activeDay);
+        getDayExercises(state.activeDay).forEach(ex => {
+          delete state.sets[getSetKey(scope, ex.id)];
+        });
+      }
+      saveState();
+      renderAll();
+      showToast('已清空今日打卡（负重记录已保留）');
+    });
+
+    let weekResetArmTimer = null;
+    const weekResetBtn = document.getElementById('weekResetBtn');
+    weekResetBtn.addEventListener('click', () => {
+      if (!weekResetBtn.classList.contains('confirming')) {
+        weekResetBtn.classList.add('confirming');
+        weekResetBtn.textContent = '再点确认清空全周';
+        clearTimeout(weekResetArmTimer);
+        weekResetArmTimer = setTimeout(() => {
+          weekResetBtn.classList.remove('confirming');
+          weekResetBtn.textContent = '清空本周全部打卡';
+        }, 3500);
+        return;
+      }
+      clearTimeout(weekResetArmTimer);
+      weekResetBtn.classList.remove('confirming');
+      weekResetBtn.textContent = '清空本周全部打卡';
+      state.sets = {};
+      state.cardio = [false, false, false, false];
+      saveState();
+      renderAll();
+      showToast('已清空全周打卡，负重记录保留');
+    });
+
+    // Delegated UI events
+    document.addEventListener('click', e => {
+      const dayTab = e.target.closest('.day-tab');
+      if (dayTab) {
+        state.activeDay = dayTab.dataset.day;
+        onlyUndone = false;
+        saveState();
+        renderAll();
+        try { history.replaceState(null, '', '#' + state.activeDay); } catch (err) {}
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      const cycleBtn = e.target.closest('.cycle-btn');
+      if (cycleBtn) {
+        state.thuMode = cycleBtn.dataset.cycle;
+        onlyUndone = false;
+        saveState();
+        renderAll();
+        return;
+      }
+
+      if (e.target.id === 'filterBtn') {
+        onlyUndone = !onlyUndone;
+        renderQuickNav();
+        renderStrengthCards();
+        return;
+      }
+
+      const setBtn = e.target.closest('.set-btn');
+      if (setBtn) {
+        const exList = getDayExercises(state.activeDay);
+        const ex = exList.find(x => x.id === setBtn.dataset.ex);
+        if (!ex) return;
+        const scope = getScopeKey(state.activeDay);
+        const arr = getSetArr(scope, ex);
+        const idx = Number(setBtn.dataset.set);
+        arr[idx] = !arr[idx];
+        state.sets[getSetKey(scope, ex.id)] = arr;
+        saveState();
+        renderAll();
+        return;
+      }
+
+      const restTrig = e.target.closest('.rest-trigger');
+      if (restTrig) {
+        startWith(Number(restTrig.dataset.startRest));
+        return;
+      }
+
+      const media = e.target.closest('.media');
+      if (media) {
+        openLightbox(Number(media.dataset.lightbox || 0));
+        return;
+      }
+
+      const cardioTile = e.target.closest('.cardio-tile');
+      if (cardioTile) {
+        const idx = Number(cardioTile.dataset.cardioIdx);
+        state.cardio[idx] = !state.cardio[idx];
+        saveState();
+        renderAll();
+        return;
+      }
+
+      const cmin = e.target.closest('[data-cmin]');
+      if (cmin) {
+        stopCardioTimer();
+        cardioPreset = Number(cmin.dataset.cmin) * 60;
+        cardioRemain = cardioPreset;
+        drawCardioClock();
+        return;
+      }
+
+      if (e.target.id === 'cardioToggle') {
+        if (cardioInterval) stopCardioTimer();
+        else startCardioTimer();
+        return;
+      }
+
+      if (e.target.id === 'cardioReset') {
+        stopCardioTimer();
+        cardioRemain = cardioPreset;
+        drawCardioClock();
+        return;
+      }
+    });
+
+    document.addEventListener('change', e => {
+      const cb = e.target.closest('.main-cb');
+      if (!cb) return;
+      if (cb.id === 'cardioAllCb') {
+        state.cardio = [cb.checked, cb.checked, cb.checked, cb.checked];
+        saveState();
+        renderAll();
+        return;
+      }
+      const exId = cb.dataset.toggleEx;
+      const ex = getDayExercises(state.activeDay).find(x => x.id === exId);
+      if (!ex) return;
+      const scope = getScopeKey(state.activeDay);
+      state.sets[getSetKey(scope, ex.id)] = Array(ex.sets).fill(cb.checked);
+      saveState();
+      renderAll();
+    });
+
+    document.addEventListener('input', e => {
+      const wi = e.target.closest('.weight-input');
+      if (wi) {
+        state.weights[wi.dataset.weightKey] = wi.value;
+        saveState();
+      }
+    });
+
+    // Bottom Dock Rest Timer
+    let preset = 90, remain = 90, timer = null;
+    const disp = document.getElementById('timerDisplay');
+    const tog = document.getElementById('timerToggle');
+
+    function chime() {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        const ctx = new Ctx();
+        [880, 1174.66].forEach((f, i) => {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.frequency.value = f;
+          g.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.16);
+          g.gain.exponentialRampToValueAtTime(0.2, ctx.currentTime + i * 0.16 + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.16 + 0.25);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(ctx.currentTime + i * 0.16);
+          o.stop(ctx.currentTime + i * 0.16 + 0.26);
+        });
+      } catch (e) {}
+    }
+
+    function drawTimer() {
+      disp.textContent = fmtMMSS(remain);
+      disp.classList.toggle('running', !!timer);
+      disp.classList.toggle('zero', remain === 0);
+      tog.textContent = timer ? '暂停' : (remain === 0 ? '再来一组' : '开始休息');
+    }
+    function stopTimer() {
+      if (timer) { clearInterval(timer); timer = null; }
+      drawTimer();
+    }
+    function startTimer() {
+      if (remain <= 0) remain = preset;
+      if (timer) return;
+      timer = setInterval(() => {
+        remain--;
+        if (remain <= 0) {
+          remain = 0;
+          stopTimer();
+          chime();
+          showToast('⏱ 组间休息结束，准备下一组！');
+          return;
+        }
+        drawTimer();
+      }, 1000);
+      drawTimer();
+    }
+    function startWith(sec) {
+      stopTimer();
+      preset = sec;
+      remain = sec;
+      document.querySelectorAll('[data-preset]').forEach(b => b.classList.toggle('active', Number(b.dataset.preset) === sec));
+      startTimer();
+    }
+
+    document.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('click', () => {
+      stopTimer();
+      preset = Number(b.dataset.preset);
+      remain = preset;
+      document.querySelectorAll('[data-preset]').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      drawTimer();
+    }));
+    tog.addEventListener('click', () => timer ? stopTimer() : startTimer());
+    document.getElementById('timerReset').addEventListener('click', () => { stopTimer(); remain = preset; drawTimer(); });
+
+    renderAll();
+    drawTimer();
+  </script>
+</body>
+</html>
