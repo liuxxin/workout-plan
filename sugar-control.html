@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="description" content="170斤·空腹6.67·糖化6.4% 专属控糖减脂计划：先打赢眼前14天 · 7天完全不重样控糖食谱（含12张餐盘实拍）+ 新手护膝器械训练" />
+  <meta property="og:title" content="控糖减脂专版 · 7天不重样食谱与新手训练" />
+  <meta property="og:description" content="先赢眼前14天（1个欧态探头周期）· 7天不重样早午晚餐实拍克重 + 护膝器械 + 欧态趋势打卡" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://liuxxin.github.io/workout-plan/images/meal-lunch.jpg" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Cpath d='M32 14c-8 10-14 17-14 25a14 14 0 0 0 28 0c0-8-6-15-14-25z' fill='%2310b981'/%3E%3C/svg%3E" />
+  <title>控糖减脂专版 · 7天不重样食谱与新手训练</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+      background: #f2f4f8;
+      color: #0f172a;
+      line-height: 1.55;
+      padding: 10px 12px calc(92px + env(safe-area-inset-bottom));
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; }
+
+    /* Top Mode Switcher */
+    .mode-switcher {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 13px;
+      margin-bottom: 10px;
+    }
+    .mode-pill {
+      text-decoration: none;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #475569;
+      padding: 7px 12px;
+      border-radius: 10px;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .mode-pill.active {
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, #0b1b2b 0%, #132a3e 62%, #154247 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 18px 18px 16px;
+      margin-bottom: 10px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.14);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -45px; top: -45px;
+      width: 190px; height: 190px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(16,185,129,0.34) 0%, rgba(16,185,129,0) 70%);
+      pointer-events: none;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-left { min-width: 0; flex: 1; }
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: #6ee7b7;
+      background: rgba(16,185,129,0.18);
+      border: 1px solid rgba(52,211,153,0.38);
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 7px;
+    }
+    .hero h1 { font-size: 20px; font-weight: 800; line-height: 1.28; }
+    .hero-sub { font-size: 12px; color: #cbd5e1; margin-top: 4px; line-height: 1.5; }
+    .hero-btns { display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; }
+    .hero-btn {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #e2e8f0;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      text-align: center;
+    }
+    .hero-btn.share { background: rgba(16,185,129,0.28); border-color: rgba(52,211,153,0.55); color: #ecfdf5; }
+    .hero-btn.poster-link { background: rgba(249,115,22,0.24); border-color: rgba(251,146,60,0.5); color: #ffedd5; }
+
+    /* 14-Day Focus KPI Strip + 3-Stage Milestones */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 13px;
+      position: relative;
+      z-index: 1;
+    }
+    .kpi-box {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 8px 10px;
+    }
+    .kpi-lbl { font-size: 10.8px; color: #94a3b8; }
+    .kpi-val { font-size: 13.5px; font-weight: 800; color: #ffffff; margin-top: 1px; font-variant-numeric: tabular-nums; }
+    .kpi-val em { font-style: normal; color: #6ee7b7; font-size: 12px; }
+
+    .stage-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 8px;
+      position: relative;
+      z-index: 1;
+    }
+    .stage-pill {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 6px 8px;
+      font-size: 11px;
+      color: #cbd5e1;
+      line-height: 1.38;
+    }
+    .stage-pill.now {
+      background: rgba(16,185,129,0.2);
+      border-color: rgba(52,211,153,0.5);
+      color: #ecfdf5;
+    }
+    .stage-pill strong { display: block; font-size: 11.5px; color: #ffffff; margin-bottom: 1px; }
+    .stage-pill.now strong { color: #6ee7b7; }
+
+    .prog-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: #e2e8f0;
+      margin-top: 12px;
+      margin-bottom: 6px;
+      font-variant-numeric: tabular-nums;
+      position: relative;
+      z-index: 1;
+      flex-wrap: wrap;
+    }
+    .prog-track {
+      height: 8px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+      z-index: 1;
+    }
+    .prog-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #10b981, #34d399, #f97316);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Sticky 7-Day Week Bar */
+    .week-bar-wrap {
+      position: sticky;
+      top: 6px;
+      z-index: 30;
+      background: rgba(242, 244, 248, 0.94);
+      backdrop-filter: blur(10px);
+      padding: 4px 0 8px;
+      margin-bottom: 6px;
+    }
+    .week-bar {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 5px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 5px;
+      box-shadow: 0 3px 10px rgba(15,23,42,0.05);
+    }
+    .day-tab {
+      border: none;
+      background: transparent;
+      border-radius: 10px;
+      padding: 7px 2px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      color: #475569;
+      position: relative;
+      transition: all 0.15s ease;
+    }
+    .day-tab .d-name { font-size: 12.5px; font-weight: 800; }
+    .day-tab .d-tag { font-size: 10px; font-weight: 600; color: #64748b; white-space: nowrap; }
+    .day-tab.active { background: #0f172a; color: #ffffff; }
+    .day-tab.active .d-tag { color: #6ee7b7; }
+    .day-tab.today::after {
+      content: "";
+      position: absolute;
+      top: 4px; right: 5px;
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: #10b981;
+    }
+    .day-tab.done .d-tag { color: #16a34a; }
+    .day-tab.active.done .d-tag { color: #6ee7b7; }
+
+    /* Section Filter Pills */
+    .view-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .view-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 6px;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .view-btn.active { background: #0f172a; border-color: #0f172a; color: #ffffff; }
+
+    /* Section Headers */
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin: 14px 2px 10px;
+      flex-wrap: wrap;
+    }
+    .sec-title { font-size: 16px; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 6px; }
+    .sec-badge {
+      font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0;
+    }
+
+    /* Diet Summary Banner */
+    .macro-card {
+      background: #ffffff;
+      border: 1px solid #d1fae5;
+      border-radius: 16px;
+      padding: 14px 15px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 10px rgba(15,23,42,0.04);
+    }
+    .macro-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .macro-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 11px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+    .macro-num { font-size: 16px; font-weight: 800; color: #0f172a; font-variant-numeric: tabular-nums; }
+    .macro-num.emerald { color: #059669; }
+    .macro-num.orange { color: #ea580c; }
+    .macro-num.blue { color: #2563eb; }
+    .macro-lbl { font-size: 11px; color: #64748b; margin-top: 1px; }
+    .order-rule {
+      background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46;
+      border-radius: 10px; padding: 8px 11px; font-size: 12.5px; font-weight: 700; line-height: 1.5;
+    }
+    .macro-strategy { font-size: 12px; color: #475569; margin-top: 8px; line-height: 1.5; }
+    .protein-guard {
+      margin-top: 8px; background: #fffbeb; border: 1px solid #fde68a; color: #92400e;
+      border-radius: 10px; padding: 7px 10px; font-size: 12px; line-height: 1.5;
+    }
+
+    /* Meal Timeline Cards */
+    .meal-list { display: flex; flex-direction: column; gap: 11px; }
+    .meal-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 15px;
+      padding: 13px 14px;
+      box-shadow: 0 2px 8px rgba(15,23,42,0.03);
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+    .meal-card.eaten { border-color: #86efac; background: #f8fff9; }
+    .meal-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+    .meal-left { display: flex; align-items: flex-start; gap: 9px; min-width: 0; }
+    .meal-cb { width: 20px; height: 20px; margin-top: 2px; accent-color: #10b981; cursor: pointer; flex-shrink: 0; }
+    .meal-time {
+      display: inline-block; font-size: 11.5px; font-weight: 800; color: #047857;
+      background: #ecfdf5; border: 1px solid #a7f3d0; padding: 1px 8px; border-radius: 999px;
+      font-variant-numeric: tabular-nums; margin-bottom: 3px;
+    }
+    .meal-name { font-size: 15px; font-weight: 800; color: #0f172a; line-height: 1.3; }
+    .meal-card.eaten .meal-name { color: #15803d; text-decoration: line-through; }
+    .meal-macros { display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; flex-shrink: 0; }
+    .m-chip {
+      font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 7px;
+      background: #f1f5f9; color: #334155; font-variant-numeric: tabular-nums;
+    }
+    .m-chip.kcal { background: #fff7ed; color: #c2410c; }
+
+    .meal-photo {
+      position: relative; border-radius: 12px; overflow: hidden; margin: 4px 0 9px;
+      background: #f5f5f4; aspect-ratio: 16 / 10; border: 1px solid #e2e8f0; cursor: zoom-in;
+    }
+    .meal-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s ease; }
+    .meal-photo:hover img { transform: scale(1.02); }
+    .meal-photo-badge {
+      position: absolute; right: 8px; bottom: 8px; background: rgba(15,23,42,0.72); color: #ffffff;
+      font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; backdrop-filter: blur(4px);
+    }
+
+    .food-rows { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
+    .food-row {
+      display: grid; grid-template-columns: 44px 1fr; gap: 8px; align-items: start;
+      font-size: 13px; background: #f8fafc; border-radius: 9px; padding: 7px 9px;
+    }
+    .food-cat {
+      font-size: 11px; font-weight: 800; text-align: center; padding: 2px 4px;
+      border-radius: 6px; background: #e2e8f0; color: #334155; margin-top: 1px;
+    }
+    .food-cat.protein { background: #fee2e2; color: #b91c1c; }
+    .food-cat.carb { background: #fef3c7; color: #92400e; }
+    .food-cat.veg { background: #dcfce7; color: #166534; }
+    .food-main { font-weight: 700; color: #0f172a; }
+    .food-ref { font-size: 11.8px; color: #64748b; margin-top: 1px; }
+
+    .meal-order-hint { font-size: 12px; color: #0f766e; font-weight: 600; margin-bottom: 6px; }
+    details.sub-detail {
+      background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 9px;
+      padding: 7px 10px; font-size: 12px; color: #475569;
+    }
+    details.sub-detail summary { cursor: pointer; font-weight: 700; color: #334155; list-style: none; }
+    details.sub-detail summary::-webkit-details-marker { display: none; }
+    details.sub-detail p { margin-top: 5px; line-height: 1.55; }
+
+    /* Water & Helper Boxes */
+    .water-card {
+      background: #ffffff; border: 1px solid #bae6fd; border-radius: 14px;
+      padding: 12px 14px; margin-top: 10px;
+    }
+    .water-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 13px; font-weight: 800; color: #0369a1; }
+    .water-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; }
+    .cup-btn {
+      border: 1px solid #bae6fd; background: #f0f9ff; color: #0284c7; border-radius: 9px;
+      padding: 7px 2px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .cup-btn.filled { background: #0284c7; border-color: #0284c7; color: #ffffff; }
+
+    .helper-details {
+      margin-top: 10px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px;
+      padding: 11px 14px; font-size: 12.5px; color: #334155;
+    }
+    .helper-details summary { font-weight: 800; color: #0f172a; cursor: pointer; }
+    .helper-list { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; line-height: 1.55; }
+    .swap-row { background: #f8fafc; border-radius: 9px; padding: 7px 10px; }
+    .swap-row strong { color: #0f172a; display: block; margin-bottom: 2px; }
+
+    /* Ramp Switcher */
+    .ramp-box {
+      background: #ffffff; border: 1px solid #a7f3d0; border-radius: 14px;
+      padding: 11px 13px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .ramp-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .ramp-title { font-size: 13px; font-weight: 800; color: #065f46; }
+    .ramp-seg {
+      display: inline-grid; grid-template-columns: 1fr 1fr; gap: 4px;
+      background: #ecfdf5; padding: 3px; border-radius: 10px; border: 1px solid #a7f3d0;
+    }
+    .ramp-btn {
+      border: none; background: transparent; color: #047857; font-size: 12px; font-weight: 700;
+      padding: 5px 10px; border-radius: 8px; cursor: pointer; white-space: nowrap;
+    }
+    .ramp-btn.active { background: #059669; color: #ffffff; }
+    .ramp-note { font-size: 12px; color: #475569; line-height: 1.5; }
+
+    /* Workout Cards */
+    .cards { display: flex; flex-direction: column; gap: 13px; }
+    .card {
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px;
+      overflow: hidden; box-shadow: 0 2px 10px rgba(15,23,42,0.04);
+    }
+    .card.done { border-color: #86efac; background: #fcfffd; }
+    .media { position: relative; background: #f7f8fa; aspect-ratio: 4/3; border-bottom: 1px solid #eef2f6; cursor: zoom-in; }
+    .media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .order-badge {
+      position: absolute; top: 10px; left: 10px; background: rgba(15,23,42,0.85); color: #fff;
+      font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+    }
+    .card.done .order-badge { background: #16a34a; }
+    .zoom-hint {
+      position: absolute; right: 10px; bottom: 10px; background: rgba(255,255,255,0.92); color: #475569;
+      border: 1px solid #e2e8f0; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px;
+    }
+    .card-body { padding: 14px 15px 15px; display: flex; flex-direction: column; gap: 10px; }
+    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .title-wrap { display: flex; align-items: flex-start; gap: 9px; }
+    .main-cb { width: 21px; height: 21px; margin-top: 2px; accent-color: #16a34a; flex-shrink: 0; cursor: pointer; }
+    .card-title { font-size: 17.5px; font-weight: 800; line-height: 1.25; }
+    .card.done .card-title { color: #15803d; }
+    .card-en { font-size: 11.5px; color: #64748b; margin-top: 1px; }
+    .prescription {
+      background: #fff7ed; border: 1px solid #fed7aa; color: #ea580c;
+      font-size: 14px; font-weight: 800; padding: 4px 10px; border-radius: 9px;
+      white-space: nowrap; font-variant-numeric: tabular-nums;
+    }
+    .card.done .prescription { background: #f0fdf4; border-color: #bbf7d0; color: #16a34a; }
+    .tags-row { display: flex; flex-wrap: wrap; gap: 5px; }
+    .tag { font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px; }
+    .tag.muscle { background: #fff1ec; color: #c2410c; border: 1px solid #fed7c7; }
+    .tag.rest { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+
+    .sets-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px; }
+    .sets-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; }
+    .sets-label { font-size: 12px; font-weight: 700; color: #475569; }
+    .weight-wrap { font-size: 12px; color: #64748b; display: inline-flex; align-items: center; gap: 4px; }
+    .weight-input {
+      width: 68px; padding: 3px 6px; border: 1px solid #cbd5e1; border-radius: 7px;
+      font-size: 12px; font-weight: 700; text-align: right; background: #fff;
+    }
+    .sets-pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .set-btn {
+      flex: 1 1 62px; padding: 8px 4px; border-radius: 9px; border: 1px solid #cbd5e1;
+      background: #fff; color: #334155; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .set-btn.done { background: #16a34a; border-color: #16a34a; color: #fff; }
+    .rest-trigger {
+      padding: 8px 9px; border-radius: 9px; border: 1px dashed #fdba74;
+      background: #fff7ed; color: #ea580c; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .cues { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+    .cues li { position: relative; padding-left: 14px; font-size: 13px; color: #334155; }
+    .cues li::before {
+      content: ""; position: absolute; left: 0; top: 8px;
+      width: 5px; height: 5px; border-radius: 50%; background: #10b981;
+    }
+    .pitfall {
+      background: #fffbeb; border: 1px solid #fde68a; color: #92400e;
+      border-radius: 9px; padding: 8px 10px; font-size: 12px; line-height: 1.45;
+    }
+
+    /* Cardio Checklist Items */
+    .cardio-items { display: flex; flex-direction: column; gap: 8px; }
+    .cardio-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 11px; padding: 10px 12px; cursor: pointer;
+    }
+    .cardio-row.checked { background: #f0fdf4; border-color: #86efac; }
+    .cardio-row-left { display: flex; align-items: flex-start; gap: 9px; }
+    .cardio-row-title { font-size: 13.5px; font-weight: 800; color: #0f172a; }
+    .cardio-row.checked .cardio-row-title { color: #15803d; text-decoration: line-through; }
+    .cardio-row-sub { font-size: 12px; color: #64748b; }
+    .cardio-badge {
+      font-size: 11.5px; font-weight: 800; color: #047857; background: #ecfdf5;
+      border: 1px solid #a7f3d0; padding: 3px 8px; border-radius: 8px; white-space: nowrap;
+    }
+
+    /* CGM Log Card */
+    .log-card {
+      margin-top: 16px; background: #ffffff; border: 1px solid #cbd5e1;
+      border-radius: 16px; padding: 15px; box-shadow: 0 2px 10px rgba(15,23,42,0.04);
+    }
+    .log-title { font-size: 15px; font-weight: 800; margin-bottom: 4px; }
+    .log-sub { font-size: 12px; color: #64748b; margin-bottom: 10px; }
+    .log-form { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; margin-bottom: 10px; }
+    .log-input {
+      width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 10px;
+      font-size: 13px; font-weight: 700; background: #f8fafc;
+    }
+    .log-save {
+      border: none; background: #059669; color: #ffffff; font-size: 13px; font-weight: 700;
+      padding: 8px 14px; border-radius: 10px; cursor: pointer; white-space: nowrap;
+    }
+    .log-history { display: flex; flex-direction: column; gap: 6px; }
+    .log-row {
+      display: flex; justify-content: space-between; align-items: center; font-size: 12.5px;
+      background: #f8fafc; border-radius: 9px; padding: 7px 10px; font-variant-numeric: tabular-nums;
+    }
+    .glu-pill { font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px; }
+    .glu-ideal { background: #dcfce7; color: #166534; }
+    .glu-ok { background: #ccfbf1; color: #115e59; }
+    .glu-pre { background: #fef3c7; color: #92400e; }
+    .glu-high { background: #fee2e2; color: #b91c1c; }
+
+    /* Medical Safety Box */
+    .safety-card {
+      margin-top: 14px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 15px;
+      padding: 14px 15px; font-size: 12.5px; color: #78350f; line-height: 1.65;
+    }
+    .safety-card h3 { font-size: 14px; font-weight: 800; color: #92400e; margin-bottom: 6px; }
+    .safety-card ul { padding-left: 16px; display: flex; flex-direction: column; gap: 4px; }
+
+    /* Bottom Dock */
+    .bottom-dock {
+      position: fixed; left: 0; right: 0; bottom: 0; background: rgba(15,23,42,0.96); color: #fff;
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); backdrop-filter: blur(10px);
+      z-index: 40; border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .dock-inner { max-width: 720px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .dock-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .dock-timer { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; min-width: 58px; }
+    .dock-timer.running { color: #34d399; }
+    .dock-timer.zero { color: #fb923c; }
+    .dock-presets { display: flex; gap: 4px; }
+    .mini-btn {
+      border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08); color: #e2e8f0;
+      font-size: 11.5px; font-weight: 700; padding: 5px 8px; border-radius: 8px; cursor: pointer;
+    }
+    .mini-btn.active { background: rgba(16,185,129,0.28); border-color: #34d399; color: #d1fae5; }
+    .dock-right { display: flex; gap: 6px; align-items: center; }
+    .dock-action {
+      border: none; background: #10b981; color: #ffffff; font-size: 12.5px; font-weight: 700;
+      padding: 7px 13px; border-radius: 9px; cursor: pointer; white-space: nowrap;
+    }
+
+    /* Lightbox & Toast */
+    .lightbox {
+      position: fixed; inset: 0; background: rgba(15,23,42,0.92); display: none;
+      flex-direction: column; align-items: center; justify-content: center;
+      padding: 18px; z-index: 90; gap: 12px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 100%; max-height: 75vh; border-radius: 14px; background: #f7f8fa; }
+    .lb-caption { color: #fff; font-size: 15px; font-weight: 700; text-align: center; }
+    .lb-close {
+      border: none; background: #10b981; color: #fff; font-size: 14px; font-weight: 700;
+      padding: 8px 24px; border-radius: 999px; cursor: pointer;
+    }
+    .toast {
+      position: fixed; left: 50%; bottom: 86px; transform: translateX(-50%) translateY(10px);
+      background: rgba(15,23,42,0.92); color: #ffffff; font-size: 13px; font-weight: 700;
+      padding: 9px 16px; border-radius: 999px; opacity: 0; pointer-events: none;
+      transition: all 0.2s ease; z-index: 100; white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .hidden { display: none !important; }
+
+    @media (max-width: 520px) {
+      .macro-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .water-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .stage-strip { grid-template-columns: 1fr; }
+      .log-form { grid-template-columns: 1fr 1fr; }
+      .log-save { grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    
+    <div class="mode-switcher" role="navigation" aria-label="计划版本切换">
+      <a class="mode-pill" href="index.html">🏋️ 常规进阶版</a>
+      <a class="mode-pill active" href="sugar-control.html" aria-current="page">🩺 控糖减脂专版（7天不重样食谱）</a>
+    </div>
+    
+
+    <header class="hero">
+      <div class="hero-top">
+        <div class="hero-left">
+          <div class="eyebrow" id="heroEyebrow">控糖减脂专版 · 先赢眼前 14 天</div>
+          <h1 id="heroTitle">7天不重样食谱与新手训练</h1>
+          <div class="hero-sub" id="heroSub"></div>
+        </div>
+        <div class="hero-btns">
+          <button type="button" class="hero-btn share" id="shareBtn">复制战报</button>
+          
+    <a class="hero-btn poster-link" href="posters/%E6%8E%A7%E7%B3%96%E4%B8%93%E7%89%88-%E6%AF%8F%E6%97%A5%E9%A5%AE%E9%A3%9F%E4%B8%8E%E5%91%A8%E8%AE%A1%E5%88%92%E9%95%BF%E5%9B%BE.jpg?v=3" target="_blank">存饮食长图</a>
+    
+          <button type="button" class="hero-btn" id="resetBtn">清空今日</button>
+        </div>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi-box">
+          <div class="kpi-lbl">眼下 14 天空腹</div>
+          <div class="kpi-val">6.67 <em>→ 6.0–6.2</em></div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-lbl">眼下 14 天体重</div>
+          <div class="kpi-val">170斤 <em>→ 167</em></div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-lbl">14 天欧态均糖</div>
+          <div class="kpi-val">6.6 <em>→ ≤6.1</em></div>
+        </div>
+      </div>
+
+      <div class="stage-strip">
+        <div class="stage-pill now"><strong>① 眼前 14 天（当前冲刺）</strong>1 个欧态探头周期见曲线下移 · 每项先做 2 组</div>
+        <div class="stage-pill"><strong>② 第 3–6 周（满月巩固）</strong>空腹稳进 5.6–6.0 · 体重 ~162斤 · 切完整组数</div>
+        <div class="stage-pill"><strong>③ 第 12 周（糖化验收）</strong>红细胞满 3 个月周期复查糖化 6.4% → &lt;5.7%</div>
+      </div>
+
+      <div class="prog-row">
+        <span id="statDone">今日进度统计中...</span>
+        <strong id="statPct">0%</strong>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+    </header>
+
+    <div class="week-bar-wrap">
+      <nav class="week-bar" id="weekBar" aria-label="一周7天切换"></nav>
+    </div>
+
+    <div class="view-tabs" role="tablist" aria-label="内容筛选">
+      <button type="button" class="view-btn active" data-view="all">📋 全部（吃+练）</button>
+      <button type="button" class="view-btn" data-view="diet">🥗 只看今日食谱</button>
+      <button type="button" class="view-btn" data-view="workout">🏋️ 只看今日训练</button>
+    </div>
+
+    <!-- DIET SECTION -->
+    <section id="dietSection">
+      <div class="sec-head">
+        <h2 class="sec-title">🥗 今日不重样控糖食谱（含实拍）</h2>
+        <span class="sec-badge" id="dietTypeBadge">周一力量日</span>
+      </div>
+      <div class="macro-card" id="macroCard"></div>
+      <div class="meal-list" id="mealList"></div>
+
+      <div class="water-card">
+        <div class="water-top">
+          <span>💧 今日饮水打卡（白水 / 无糖茶 / 黑咖啡）</span>
+          <span id="waterStat">0 / 2,400 mL</span>
+        </div>
+        <div class="water-grid" id="waterGrid"></div>
+      </div>
+
+      <details class="helper-details">
+        <summary>📏 身高 / 年龄不同怎么微调主食克重？（点击展开）</summary>
+        <div class="helper-list">
+          <div class="swap-row"><strong>身高 &lt; 168cm 或 年龄 &gt; 50 岁（减约 150 大卡）</strong><div>午餐熟杂粮饭 180g → <b>140g</b>；晚餐熟杂粮饭 80–90g → <b>60g</b>；蛋白与青菜维持足量。</div></div>
+          <div class="swap-row"><strong>身高 168–182cm · 30–50 岁（默认标准版）</strong><div>直接按页面标准克重执行（力量日 ~1,860 大卡 / 有氧日 ~1,720 大卡）。</div></div>
+          <div class="swap-row"><strong>身高 &gt; 182cm 或日常体力消耗大（加约 120 大卡）</strong><div>午餐熟杂粮饭 180g → <b>210g</b>；早餐主食加 20%；晚餐仍保持早吃低碳。</div></div>
+        </div>
+      </details>
+
+      <details class="helper-details">
+        <summary>🕒 临时加班 19:00 才下班？点此看应急时间表</summary>
+        <div class="helper-list" id="overtimeList"></div>
+      </details>
+
+      <details class="helper-details">
+        <summary>🔄 临时想换菜？点此看等量食材自由替换卡</summary>
+        <div class="helper-list" id="swapList"></div>
+      </details>
+    </section>
+
+    <!-- WORKOUT SECTION -->
+    <section id="workoutSection">
+      <div class="sec-head">
+        <h2 class="sec-title">🏋️ 今日新手护膝控糖训练</h2>
+        <span class="sec-badge" id="workoutTimeBadge">19:00 – 20:05</span>
+      </div>
+      <div class="ramp-box" id="rampBox">
+        <div class="ramp-top">
+          <span class="ramp-title">🌱 阶段强度切换（默认先打赢前 14 天）</span>
+          <div class="ramp-seg">
+            <button type="button" class="ramp-btn active" data-ramp="starter">前2周适应（每项2组）</button>
+            <button type="button" class="ramp-btn" data-ramp="full">第3周起完整版</button>
+          </div>
+        </div>
+        <div class="ramp-note" id="rampNote"></div>
+      </div>
+      <div class="cards" id="cardsGrid"></div>
+      <div class="helper-details" style="margin-top:12px;">
+        <strong>💡 今日教练叮嘱：</strong><span id="dayTipText"></span>
+      </div>
+    </section>
+
+    <!-- CGM & WEIGHT LOG -->
+    <section class="log-card">
+      <div class="log-title">📈 欧态早空腹 & 晨重打卡（盯稳 14 天趋势）</div>
+      <div class="log-sub">每天起床测完欧态空腹和体重记一笔，看 7–14 天整条线慢慢往下走（不因单日 ±0.2 焦虑）</div>
+      <div class="log-form">
+        <input id="inputFbg" class="log-input" type="number" step="0.01" inputmode="decimal" placeholder="今早空腹 mmol/L 如 6.3" />
+        <input id="inputWeight" class="log-input" type="number" step="0.1" inputmode="decimal" placeholder="晨起体重(斤) 如 169.2" />
+        <button type="button" class="log-save" id="saveLogBtn">记今天</button>
+      </div>
+      <div class="log-history" id="logHistory"></div>
+    </section>
+
+    <!-- SAFETY REMINDER -->
+    <section class="safety-card">
+      <h3>🏥 控糖安全红线与复查建议（暂未用药版）</h3>
+      <ul>
+        <li><strong>先做一次规范基线体检（含肾功能与尿酸）：</strong>当前空腹 6.67 + 糖化 6.4% 处于糖尿病前期高危临界，建议近期挂内分泌科复查空腹静脉血糖、胰岛素抵抗、血脂四项、尿酸与肝肾功能；满 3 个月后再复查糖化血红蛋白（红细胞更新周期约 12 周）。</li>
+        <li><strong>肝肾与尿酸蛋白上限红线：</strong>本方案 135–140g 高蛋白前提是<strong>肝肾功能正常、无痛风发作</strong>；若体检发现肾功能异常、蛋白尿或严重高尿酸，全天蛋白需下调至 <strong>80–95g</strong>（约 1.0g/kg）并减少红肉/海鲜，优先遵医嘱调整。</li>
+        <li><strong>防低血糖与高血糖暂停线：</strong>不要空腹硬扛高强度训练；若运动中头晕手抖出冷汗或欧态 <strong>&lt; 3.9 mmol/L</strong> 立刻停练补 15g 速效糖；若突发 <strong>&gt; 13.9 mmol/L</strong> 或发热不适暂停力量训练并就医。</li>
+        <li><strong>压低明早空腹的 3 件小事：</strong>① 18:20 前吃完低碳晚餐；② 餐后做完力量+快走；③ 23:00 前睡足 7 小时（熬夜会直接把明早黎明血糖推高 0.5 以上）。</li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="bottom-dock">
+    <div class="dock-inner">
+      <div class="dock-left">
+        <span class="dock-timer" id="timerDisplay">01:30</span>
+        <div class="dock-presets">
+          <button type="button" class="mini-btn" data-preset="60">60s</button>
+          <button type="button" class="mini-btn active" data-preset="90">90s</button>
+          <button type="button" class="mini-btn" data-preset="120">120s</button>
+        </div>
+      </div>
+      <div class="dock-right">
+        <button type="button" class="dock-action" id="timerToggle">开始休息</button>
+        <button type="button" class="mini-btn" id="timerReset">重置</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片放大预览">
+    <img id="lbImg" src="" alt="" />
+    <div class="lb-caption" id="lbCap"></div>
+    <button type="button" class="lb-close" id="lbClose">关闭</button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const DATA = {"days": [{"key": "mon", "dayShort": "周一", "tagShort": "推+走", "dietType": "strength", "eyebrow": "周一 · 上肢推 + 练后快走 · 燕麦双蛋 / 鸡胸 / 清蒸鱼虾", "title": "周一｜上肢推（新手护肩器械）+ 坡度走", "sub": "19:00 开练：坐姿推胸 · 上斜哑铃 · 绳索夹胸 · 侧平举 · 绳索下压 + 20分钟坡度快走", "tip": "前 2 周请安心用默认的「每项 2 组」起步！选「做完 12 次感觉还能再做 2 次」的轻中重量，练完立刻上跑步机走 20 分钟，压今晚和明早血糖立竿见影。", "exercises": [{"id": "sc-chest-press", "order": "01", "name": "坐姿器械推胸", "en": "Seated Chest Press Machine", "sets": 4, "repsLabel": "4 × 12", "shortRx": "4×12", "restSec": 90, "restText": "休 90 秒", "muscles": ["胸大肌", "三角肌前束", "肱三头肌"], "file": "chest-press-machine.jpg", "cues": ["调座椅让把手对齐胸口中下部，后背与肩胛骨稳贴靠垫、双脚踩实地面。", "手肘略低于肩膀（约 45° 夹角，别平举耸肩），吐气匀速向前推出，顶部留微屈不锁死。", "吸气慢放 2 秒回位，配重片轻触前就继续推起，新手最安全、最易找胸肌发力感。"], "pitfall": "新手避坑：别用脖子耸肩顶重量，重量以轻松做满 12 次且留 2 次余力为准。"}, {"id": "sc-incline-db", "order": "02", "name": "上斜哑铃卧推", "en": "Incline Dumbbell Press", "sets": 3, "repsLabel": "3 × 12", "shortRx": "3×12", "restSec": 90, "restText": "休 90 秒", "muscles": ["上胸肌", "三角肌前束"], "file": "incline-dumbbell-press.jpg", "cues": ["靠背调至 30° 微上斜，选一对轻中哑铃（新手常从单边 6–10kg 起步），沉肩贴稳靠垫。", "手肘朝斜前 45° 下放至上胸两侧，小臂始终垂直地面，感受上胸拉伸。", "呼气平稳推至胸上方微收拢，顶部不猛撞哑铃。"], "pitfall": "新手避坑：宁轻勿重，起身和放哑铃时先把哑铃落回大腿再起，保护肩膀和腰。"}, {"id": "sc-cable-fly", "order": "03", "name": "绳索夹胸", "en": "Standing Cable Chest Fly", "sets": 3, "repsLabel": "3 × 15", "shortRx": "3×15", "restSec": 60, "restText": "休 60 秒", "muscles": ["胸大肌整体", "核心稳定"], "file": "cable-chest-fly.jpg", "cues": ["滑轮调至略高于肩，前后弓步站稳、挺胸收腹，双臂保持微屈（像抱一棵树）。", "吐气用胸肌把两只手柄画弧夹到小腹前方，顶峰停顿 1 秒挤压。", "吸气慢控打开至胸口舒展即可，不要被绳索猛扯到肩膀背后。"], "pitfall": "新手避坑：配重从最轻 2–3 格起步，重点感受胸口发酸发热而非硬拉重量。"}, {"id": "sc-lat-raise", "order": "04", "name": "哑铃侧平举", "en": "Dumbbell Lateral Raise", "sets": 3, "repsLabel": "3 × 15", "shortRx": "3×15", "restSec": 60, "restText": "休 60 秒", "muscles": ["三角肌中束"], "file": "dumbbell-lateral-raise.jpg", "cues": ["选一对轻哑铃（新手 3–5kg 足够），站直沉肩，双臂在身体斜前方 20° 向两侧抬起。", "抬到大臂与地面平行略低于肩即可，手肘微屈且略高于手腕。", "慢放 2 秒回落，全程不晃腰借力。"], "pitfall": "新手避坑：一耸肩就立刻换更轻的哑铃，不然全练到脖子斜方肌。"}, {"id": "sc-pushdown", "order": "05", "name": "绳索下压", "en": "Cable Rope Triceps Pushdown", "sets": 3, "repsLabel": "3 × 12", "shortRx": "3×12", "restSec": 60, "restText": "休 60 秒", "muscles": ["肱三头肌"], "file": "cable-triceps-pushdown.jpg", "cues": ["站在龙门架前微俯身，双大臂紧夹身体两侧锁死不动。", "只动小臂向下压直，到底顺势把绳头往两侧微微掰开停顿 1 秒。", "慢控回到小臂约 90° 再压，大臂不跟着抬高。"], "pitfall": "新手避坑：别用上半身往下压体重借力，保持肘关节像门轴一样固定。"}], "cardio": {"title": "练后控糖坡度快走（必做）", "rx": "20 分钟 · 坡度 5–7 · 速度 4.8–5.2", "hr": "心率 115–130 bpm（微出汗、能说完整句子）", "why": "刚做完上肢力量打开肌糖原消耗通道，紧接 20 分钟低强度坡度走能持续吃掉晚饭剩余血糖，显著拉低今晚和明早 6 点空腹水位。", "cues": ["双手自然摆臂，千万别死抓扶手或趴在面板上（抓住扶手耗糖直接掉一半）。", "最后 2 分钟降到坡度 0、速度 3.5 缓步冷身，再喝几口温水。"]}}, {"key": "tue", "dayShort": "周二", "tagShort": "腿·王牌", "dietType": "strength", "eyebrow": "周二 · 下肢大肌群（降空腹王牌日）· 三明治 / 牛里脊 / 酱牛肉", "title": "周二｜护膝下肢力量 + 温和快走", "sub": "19:00 开练：腿举机 · 哑铃高脚杯深蹲 · 腿弯举 · 提踵 · 平板支撑 + 15分钟快走", "tip": "大腿和臀部占全身 60% 以上肌肉量，是人体最大的「血糖海绵」！周二练完腿后，未来 24–48 小时胰岛素敏感性提升最明显，明天早起看欧态空腹变化。", "exercises": [{"id": "sc-leg-press", "order": "01", "name": "45° 腿举机", "en": "45° Leg Press", "sets": 4, "repsLabel": "4 × 12", "shortRx": "4×12", "restSec": 90, "restText": "休 90 秒", "muscles": ["股四头肌", "臀大肌"], "file": "leg-press.jpg", "cues": ["整个下背和屁股全程死贴靠垫，双手紧握两侧把手固定身体，零腰椎压力。", "双脚与肩同宽踩踏板中下部，受控下放至膝盖约 90° 且屁股不卷起。", "全脚掌蹬起，推到顶部膝盖必须留一点微屈，绝不彻底打直锁死。"], "pitfall": "新手避坑：从空滑架或每边只加 10–15kg 起步；顶部锁死膝盖极易伤关节。"}, {"id": "sc-goblet-squat", "order": "02", "name": "哑铃高脚杯深蹲", "en": "Dumbbell Goblet Squat", "sets": 3, "repsLabel": "3 × 12", "shortRx": "3×12", "restSec": 90, "restText": "休 90 秒", "muscles": ["股四头肌", "臀大肌", "核心稳定"], "file": "goblet-squat.jpg", "cues": ["双手竖捧一只轻中哑铃（新手 6–12kg）紧贴胸前，双脚略宽于肩、脚尖微外展。", "挺胸收腹，像往后坐椅子一样屈髋下蹲至大腿接近平行，膝盖始终对准脚尖方向。", "脚跟和前掌踩实地面发力站起，站直顺势呼气，比杠铃深蹲安全得多。"], "pitfall": "新手避坑：如果蹲不到平行或脚跟抬起，先在脚跟下垫两片 2.5kg 小杠铃片，别硬憋弯腰。"}, {"id": "sc-leg-curl", "order": "03", "name": "俯卧 / 坐姿腿弯举", "en": "Prone / Seated Leg Curl", "sets": 3, "repsLabel": "3 × 12", "shortRx": "3×12", "restSec": 75, "restText": "休 75 秒", "muscles": ["腘绳肌（大腿后侧）"], "file": "leg-curl.jpg", "cues": ["滚轴卡在脚踝后方跟腱处，膝盖对齐转轴；俯卧时髋部紧压垫面别翘臀。", "用大腿后侧发力平稳勾起，顶点停顿 1 秒感受挤压，慢放 2 秒还原。", "健身房有坐姿腿弯举机可直接替代，同样护膝且更轻松上手。"], "pitfall": "新手避坑：不要靠猛甩身体借力，强化大腿后侧能大幅减少走路爬坡的膝盖不适。"}, {"id": "sc-calf-raise", "order": "04", "name": "站姿提踵", "en": "Standing Calf Raise", "sets": 3, "repsLabel": "3 × 15", "shortRx": "3×15", "restSec": 60, "restText": "休 60 秒", "muscles": ["腓肠肌", "比目鱼肌（久坐控糖奇兵）"], "file": "calf-raise.jpg", "cues": ["前脚掌稳踩台阶或垫片边缘（新手可徒手扶墙或轻拿一对 4–6kg 哑铃）。", "底部充分放低脚跟拉伸 1 秒，再垫高到最高点停顿 1 秒慢落。", "研究证实：小腿比目鱼肌氧化代谢效率极高，慢做提踵是极佳的控糖小引擎。"], "pitfall": "新手避坑：切忌像弹簧一样快速上下弹动，慢下停顿既安全又有效。"}, {"id": "sc-plank-tue", "order": "05", "name": "平板支撑", "en": "Forearm Plank", "sets": 3, "repsLabel": "3 × 40秒", "shortRx": "3×40秒", "restSec": 60, "restText": "休 60 秒", "muscles": ["腹直肌", "深层核心", "臀肌"], "file": "plank-hold.jpg", "cues": ["手肘撑在肩正下方，头、背、臀、脚跟连成一条直线，主动收紧肚脐和屁股。", "保持均匀慢呼吸（别憋气！憋气会血压升高），替代新手做不动的悬垂举腿。", "若 40 秒腰部发酸，立刻降为 25–30 秒或改成膝盖着地的跪姿平板。"], "pitfall": "新手避坑：一旦发现塌腰顶肚子，宁可提前停下休息，绝不硬撑伤腰。"}], "cardio": {"title": "练腿后排酸温和快走", "rx": "15 分钟 · 坡度 4–5 · 速度 4.5–5.0", "hr": "心率 110–125 bpm（轻松不费膝盖）", "why": "腿日肌肉本身耗糖已非常猛，练后只需 15 分钟温和慢坡快走帮助血液循环排乳酸 + 平稳扫尾血糖。", "cues": ["如果大腿发酸明显，把坡度降到 2–3 平路慢走即可，保住时长不伤膝。", "走完务必拉伸大腿前侧、后侧和小腿各 30 秒，减轻明天酸痛。"]}}, {"key": "wed", "dayShort": "周三", "tagShort": "有氧·体态", "dietType": "cardio", "eyebrow": "周三 · 刷脂有氧 + 护腰体态 · 玉米豆腐脑 / 白灼虾 / 冬瓜汤", "title": "周三｜久坐开肩护腰 + 35分钟坡度快走", "sub": "19:00 开练：绳索面拉 · 徒手山羊挺身 · 平板支撑 + 35分钟坡度快走（前2周若腿酸可直接改成户外快走30分钟）", "tip": "周三刻意不做大力量，给周一/周二肌群留足恢复时间；前 2 周如果周二练腿后大腿还很酸，周三甚至不用去健身房，晚饭后楼下散步 30 分钟照样满分！", "exercises": [{"id": "sc-face-pull", "order": "01", "name": "绳索面拉（治久坐圆肩）", "en": "Cable Rope Face Pull", "sets": 3, "repsLabel": "3 × 15", "shortRx": "3×15", "restSec": 60, "restText": "休 60 秒", "muscles": ["三角肌后束", "肩袖肌群", "上背"], "file": "face-pull.jpg", "cues": ["滑轮调至额头高度，双手拉绳向眉心两侧展开，同时让手肘和手腕略微外旋。", "顶峰停顿 1 秒感受后肩和上背夹紧，专门拯救久坐看电脑导致的含胸驼背。", "选轻重量稳控慢放，不后仰甩腰。"], "pitfall": "新手避坑：重量宁轻勿重，肩颈放松不耸肩。"}, {"id": "sc-back-ext", "order": "02", "name": "罗马椅山羊挺身（徒手护腰）", "en": "Roman Chair Back Extension", "sets": 3, "repsLabel": "3 × 15", "shortRx": "3×15", "restSec": 60, "restText": "休 60 秒", "muscles": ["竖脊肌", "臀大肌", "下背稳定"], "file": "back-extension.jpg", "cues": ["把护垫调至大腿根胯骨下方，双手交叉抱胸（新手纯徒手，严禁抱杠铃片！）。", "保持背部平直慢慢俯身约 60°–75°，靠夹屁股和后链发力抬起到身体成一直线即停。", "强化久坐变弱的臀背肌群，让日常久坐不腰疼。"], "pitfall": "新手避坑：起身高点千万别过度向后反弓折腰，身体拉成直线就停。"}, {"id": "sc-plank-wed", "order": "03", "name": "平板支撑", "en": "Forearm Plank", "sets": 3, "repsLabel": "3 × 45秒", "shortRx": "3×45秒", "restSec": 60, "restText": "休 60 秒", "muscles": ["腹直肌", "深层核心"], "file": "plank-hold.jpg", "cues": ["手肘在肩正下方，夹紧臀部、微收骨盆（想象尾骨略微往脚跟方向卷一点）。", "全程保持自然呼吸，专注感受腹部紧绷发抖而非下背酸痛。", "力竭前 2 秒收工，循序渐进每周加 5 秒。"], "pitfall": "新手避坑：若觉得下背酸多过肚子酸，说明塌腰了，立刻把屁股略微抬高 2 厘米。"}], "cardio": {"title": "燃脂稳糖主力快走（今日主角）", "rx": "35 分钟 · 坡度 6–8 · 速度 4.8–5.3", "hr": "心率 120–135 bpm（黄金脂肪氧化区）", "why": "35 分钟中等坡度有氧直接动用内脏脂肪，配合今晚冬瓜虾仁豆腐低碳晚餐，是拉低空腹血糖与腰围的王牌组合。", "cues": ["前 3 分钟坡度 3 / 速度 4.5 热身，中间 30 分钟稳在坡度 6–8，最后 2 分钟降坡冷身。", "全程不抓扶手，微出汗、呼吸稍快但能正常说话为最佳强度。"]}}, {"key": "thu", "dayShort": "周四", "tagShort": "拉+走", "dietType": "strength", "eyebrow": "周四 · 上肢拉 + 坡度走 · 虾仁荞麦面 / 卤鸡腿 / 嫩煎鸡腿南瓜", "title": "周四｜上肢拉（新手固定器械）+ 坡度走", "sub": "19:00 开练：宽距高位下拉 · 坐姿绳索划船 · 反向蝴蝶机 · 哑铃弯举 + 20分钟坡度快走", "tip": "背部是上半身最大肌群（第二大吃糖仓库），全程用固定下拉机和坐姿划船替代引体向上和杠铃划船，安全又高效。", "exercises": [{"id": "sc-lat-pulldown", "order": "01", "name": "宽距高位下拉", "en": "Wide-Grip Lat Pulldown", "sets": 4, "repsLabel": "4 × 12", "shortRx": "4×12", "restSec": 90, "restText": "休 90 秒", "muscles": ["背阔肌", "大圆肌", "上背"], "file": "lat-pulldown.jpg", "cues": ["面对配重塔坐好，大腿稳卡在海绵滚轴下方、无靠背，双手略宽于肩正握长杆。", "下拉前先沉肩下压肩胛骨，躯干略微后仰 10°–15°，用手肘往下插向肋骨的感觉把杆拉至锁骨前。", "顶点停顿 1 秒夹背，慢放 2 秒还原手臂伸直，完美替代引体向上。"], "pitfall": "新手避坑：绝不拉到脖子后面（伤肩），也别靠身体大幅后仰借力猛拽。"}, {"id": "sc-seated-row", "order": "02", "name": "坐姿绳索划船", "en": "Seated Cable Row (V-Bar)", "sets": 4, "repsLabel": "4 × 12", "shortRx": "4×12", "restSec": 90, "restText": "休 90 秒", "muscles": ["中背肌群", "背阔肌", "菱形肌"], "file": "seated-cable-row.jpg", "cues": ["双脚蹬稳踏板、膝盖微屈，腰背全程挺直不驼背，双手抓 V 字窄把手。", "保持躯干基本垂直，手肘贴近身体两侧向后拉向肚脐方向，后背夹紧停顿 1 秒。", "慢控放回感受背部拉长，不要为了拉重把腰前后晃成划龙舟。"], "pitfall": "新手避坑：腰背始终打直，保护腰椎比拉大重量重要 100 倍。"}, {"id": "sc-rev-pec", "order": "03", "name": "反向蝴蝶机", "en": "Reverse Pec Deck Fly", "sets": 3, "repsLabel": "3 × 15", "shortRx": "3×15", "restSec": 60, "restText": "休 60 秒", "muscles": ["三角肌后束", "上背体态"], "file": "reverse-pec-deck.jpg", "cues": ["调座椅使把手与肩同高，胸口贴稳靠垫，手肘微屈固定角度。", "沉肩发力把双手往两侧最远处画大弧展开，拉至大臂与身体平齐即停 1 秒。", "慢控回放，配重片不彻底落底撞响。"], "pitfall": "新手避坑：不用拉得太靠后过度夹肩胛骨，拉到身体平齐后肩最有感。"}, {"id": "sc-db-curl", "order": "04", "name": "站姿哑铃弯举", "en": "Standing Dumbbell Curl", "sets": 3, "repsLabel": "3 × 12", "shortRx": "3×12", "restSec": 60, "restText": "休 60 秒", "muscles": ["肱二头肌"], "file": "dumbbell-curl.jpg", "cues": ["自然站立、大臂稳稳贴住身体两侧不前后摆动（新手单边 6–10kg 起步）。", "掌心朝前屈肘弯举哑铃向肩膀靠近，顶点挤压二头 1 秒。", "慢放 2 秒完全伸展回底，全程核心收紧不借腰甩。"], "pitfall": "新手避坑：手肘别往前抬太多，稳稳慢做手臂充血感就非常强。"}], "cardio": {"title": "练后控糖坡度快走", "rx": "20 分钟 · 坡度 5–7 · 速度 4.8–5.2", "hr": "心率 115–130 bpm", "why": "背肌群消耗掉大量肌糖原后，20 分钟快走顺势把晚餐剩余碳水彻底清扫干净，稳住周四夜间血糖。", "cues": ["不扶把手、稳步快走，保持轻汗微喘即可。", "走完后轻拉伸背部与肩胸放松。"]}}, {"key": "fri", "dayShort": "周五", "tagShort": "全身循环", "dietType": "strength", "eyebrow": "周五 · 全身大肌群循环 · 控糖杂粮煎饼 / 清蒸鱼 / 巴沙鱼", "title": "周五｜腿 + 胸 + 背全身循环 + 坡度走", "sub": "19:00 开练：腿举机 · 坐姿推胸 · 对握高位下拉 · 哑铃侧平举 · 平板支撑 + 20分钟快走", "tip": "周五把腿、胸、背大肌群再温和激活一轮（前 2 周如果疲惫，周五可以直接改成饭后快走 30 分钟休息，绝不把身体练垮）。", "exercises": [{"id": "sc-fri-legpress", "order": "01", "name": "45° 腿举机（二次激活腿部）", "en": "45° Leg Press", "sets": 4, "repsLabel": "4 × 12", "shortRx": "4×12", "restSec": 90, "restText": "休 90 秒", "muscles": ["股四头肌", "臀大肌"], "file": "leg-press.jpg", "cues": ["和周二相同标准：下背与臀部死贴靠垫，双脚与肩同宽踩稳踏板。", "匀速下放到膝角约 90° 后稳蹬起，顶部膝盖微屈绝不锁死。", "一周练两次大腿肌群，是逆转 6.67 空腹血糖效率最高的动作组合。"], "pitfall": "新手避坑：若周二腿还微酸，重量可比周二轻 10%–15%，保住流畅动作即可。"}, {"id": "sc-fri-chest", "order": "02", "name": "坐姿器械推胸", "en": "Seated Chest Press Machine", "sets": 3, "repsLabel": "3 × 12", "shortRx": "3×12", "restSec": 90, "restText": "休 90 秒", "muscles": ["胸大肌", "肱三头肌"], "file": "chest-press-machine.jpg", "cues": ["沉肩贴稳靠垫，手肘略低于肩约 45° 平稳向前推出。", "吐气推起、吸气慢放 2 秒，顶部不锁死肘关节。"], "pitfall": "新手避坑：全程控制呼吸节奏，不要憋气憋红脸。"}, {"id": "sc-fri-neutral", "order": "03", "name": "对握高位下拉", "en": "Close Neutral-Grip Lat Pulldown", "sets": 3, "repsLabel": "3 × 12", "shortRx": "3×12", "restSec": 75, "restText": "休 75 秒", "muscles": ["背阔肌下沿", "肱二头肌"], "file": "neutral-lat-pulldown.jpg", "cues": ["面对配重塔坐稳、大腿卡紧滚轴，换 V 字对握窄把手（掌心相对）。", "挺胸微后仰，手肘贴着身体两侧向下拉至胸骨中下段，停顿 1 秒夹背。", "比宽握更容易找到背部发力感，对肩关节极其友好。"], "pitfall": "新手避坑：别含胸低头硬往下按，始终保持胸口微微朝上迎向把手。"}, {"id": "sc-fri-latraise", "order": "04", "name": "哑铃侧平举", "en": "Dumbbell Lateral Raise", "sets": 3, "repsLabel": "3 × 15", "shortRx": "3×15", "restSec": 60, "restText": "休 60 秒", "muscles": ["三角肌中束"], "file": "dumbbell-lateral-raise.jpg", "cues": ["轻哑铃沉肩，沿身体斜前 20° 平举至大臂略低于肩，慢放 2 秒。", "练完视觉肩背挺拔，整个人精神利落。"], "pitfall": "新手避坑：不晃腰、不耸肩，感受肩外侧酸胀。"}, {"id": "sc-fri-plank", "order": "05", "name": "平板支撑", "en": "Forearm Plank", "sets": 3, "repsLabel": "3 × 45秒", "shortRx": "3×45秒", "restSec": 60, "restText": "休 60 秒", "muscles": ["腹直肌", "核心稳定"], "file": "plank-hold.jpg", "cues": ["头背臀脚一条直线，腹部收紧、臀部微夹，均匀慢呼吸。", "坚持到 45 秒质量不掉就非常棒，下周可尝试 50 秒。"], "pitfall": "新手避坑：腰酸立刻停，改短时间多组数。"}], "cardio": {"title": "周五收官控糖坡度走", "rx": "20 分钟 · 坡度 5–7 · 速度 4.8–5.2", "hr": "心率 115–130 bpm", "why": "工作日 5 天打卡圆满收官！把周五晚餐血糖平稳吃透，让周末起床空腹状态更好。", "cues": ["不抓扶手匀速快走，走完充分拉伸大腿、小腿和肩胸。"]}}, {"key": "sat", "dayShort": "周六", "tagShort": "长有氧", "dietType": "cardio", "eyebrow": "周六 · 低冲击燃脂长有氧 · 蒸红薯酸奶 / 瘦猪里脊 / 清汤麻辣烫", "title": "周六｜低冲击坡度快走（内脏燃脂专场）", "sub": "时间灵活（推荐早饭后或晚饭后 45 分钟）：坡度 6–8 · 速度 4.8–5.5 · 45–50 分钟 · 心率 120–135", "tip": "新手前 2 周从坡度 5–6、时长 35–40 分钟起步，适应后再慢慢升到 45–50 分钟、坡度 8，保护膝盖和跟腱零损伤。", "exercises": [], "cardioItems": [{"id": "sat-incline", "title": "起步坡度 6–8（前 2 周可先坡度 5–6）", "sub": "循序渐进保护膝盖跟腱，低冲击高效刷内脏脂肪", "badge": "坡度 6–8"}, {"id": "sat-speed", "title": "稳态速度 4.8–5.5 km/h", "sub": "大步快走即可，不需要跑起来（170斤直接跑步伤膝）", "badge": "4.8–5.5"}, {"id": "sat-dur", "title": "持续 45–50 分钟（前 2 周 35–40 分钟）", "sub": "前 3 分钟慢速热身，后 3 分钟降坡冷身", "badge": "45–50分钟"}, {"id": "sat-hr", "title": "心率稳在 120–135 bpm", "sub": "微喘出汗但能说完整句子，不靠扶手支撑体重", "badge": "120–135"}], "cardioCues": ["先吃早饭或晚饭 45–60 分钟后再去走，绝不空腹猛走 50 分钟。", "上身微前倾顺应坡度、双臂自然摆动、绝不挂在扶手上；可边听播客/看剧轻松度过。", "如果小腿发紧或心率超 142，把速度降到 4.6–4.8 优先保住坡度和总时长。", "结束后花 5 分钟认真拉伸小腿、大腿后侧和臀部。"], "cardioPitfall": "新手避坑：双手撑扶手会让实际耗糖砍半且容易驼背；周六走完千万别奖励自己喝奶茶甜点。"}, {"key": "sun", "dayShort": "周日", "tagShort": "休整·复盘", "dietType": "cardio", "eyebrow": "周日 · 主动休整复盘 · 中式早茶 / 潮汕牛肉 / 番茄瘦牛锅", "title": "周日｜关节修复 · 餐后散步 · 欧态周复盘", "sub": "不进健身房！午饭后散步 20 分钟 + 晚饭后散步 20 分钟 + 10 分钟全身拉伸 + 复盘本周早空腹均值与体重", "tip": "周日好好休息、睡饱 8 小时、吃一顿热乎乎的中式早茶和潮汕牛肉，顺手打开欧态看本周 7 天空腹均值——只要往下走 0.2–0.3 就是超级成功的节奏！", "exercises": [], "cardioItems": [{"id": "sun-lunch-walk", "title": "午饭后轻松散步 15–20 分钟", "sub": "吃完 15 分钟出门溜达（逛超市/公园都算），稳压午后血糖峰", "badge": "午后 20分"}, {"id": "sun-dinner-walk", "title": "晚饭后轻松散步 20 分钟", "sub": "18:00 吃完番茄瘦牛锅后出门慢走，护航明早周一空腹", "badge": "晚后 20分"}, {"id": "sun-stretch", "title": "睡前全身拉伸 10 分钟", "sub": "拉伸胸肩、大腿前后侧、小腿与臀部，缓解一周紧绷", "badge": "拉伸 10分"}, {"id": "sun-review", "title": "打开欧态 App 做本周 3 项复盘", "sub": "看「7日平均血糖」「早晨空腹均值」「本周晨重」，盯稳眼下 14 天小目标", "badge": "周复盘"}], "cardioCues": ["周日顺手采购下周 7 天轮换食材：鸡蛋、无糖豆浆、纯燕麦、全麦吐司、纯荞麦面、杂粮米、鸡/牛/鱼虾、绿叶菜、原味坚果和低糖水果。", "盯住「14 天第一关目标」：早空腹从 6.67 降到 6.0–6.2、体重从 170 降到 167 斤，看到曲线下移立刻就有坚持动力！", "若连续 2 周体重和空腹毫无变化，下周可把午饭熟杂粮饭微调减 30g，并排查熬夜或隐形油脂。"], "cardioPitfall": "复盘提醒：千万别因某一天空腹波动 0.2 就焦虑或极端节食断碳，看连续 7–14 天的趋势线才是硬道理。"}], "dailyDiets": {"mon": {"label": "周一力量日 · 燕麦双蛋 + 鸡胸 + 鲈鱼虾仁", "kcal": 1860, "protein": 141, "carbs": 174, "fat": 57, "strategy": "80% 碳水集中在早午餐，18:00 早吃清蒸鱼虾+半拳杂粮饭，19:00 推胸+快走抽干餐后血糖。", "meals": [{"id": "breakfast", "image": "meal-bf-mon.jpg", "time": "07:30 – 08:00", "name": "周一早餐 · 燕麦奇亚籽双蛋碗", "kcal": 460, "p": 32, "c": 48, "f": 15, "orderHint": "先吃蔬菜和鸡蛋 → 再喝豆浆吃燕麦", "items": [{"cat": "慢碳", "text": "纯燕麦片 45g（干重，加奇亚籽 5g 热水冲泡）", "ref": "看配料表只要纯燕麦，别买加糖水果脆麦片"}, {"cat": "蛋白", "text": "水煮鸡蛋 2个（约110g）+ 无糖豆浆 300mL", "ref": "豆浆也可换无糖纯牛奶 250mL"}, {"cat": "纤维", "text": "小番茄 + 生菜/西兰花 150g（生重）", "ref": "早起绝不喝白粥，先菜后蛋再吃燕麦"}], "eatOut": "便利店快速买齐：水煮蛋 2 个 + 无糖豆浆 1 瓶 + 独立装纯燕麦杯 + 小盒圣女果。"}, {"id": "lunch", "image": "meal-lunch.jpg", "time": "12:00 – 12:30", "name": "周一午餐 · 香煎鸡胸豆腐杂粮饭", "kcal": 630, "p": 45, "c": 68, "f": 18, "orderHint": "先吃满碗青菜菌菇（5分钟）→ 鸡胸豆腐 → 杂粮饭", "items": [{"cat": "蔬菜", "text": "上海青 / 西兰花 / 香菇 250g（生重）", "ref": "少油白灼或蒜蓉清炒，全餐用油 ≤ 10g"}, {"cat": "蛋白", "text": "香煎鸡胸肉 150g（生重，熟约110g）+ 卤豆干/北豆腐 80g", "ref": "嫩煎法：切片加黑胡椒生抽腌 10 分钟少油煎不柴"}, {"cat": "慢碳", "text": "杂粮饭 180g（熟重，约普通碗 7 分满）", "ref": "吃完起身慢走溜达 10–15 分钟"}], "eatOut": "外卖/食堂：选轻食鸡胸碗（换油醋汁）或快餐白切鸡去皮 + 清炒时蔬 + 2/3 碗米饭。"}, {"id": "snack", "image": "meal-snack.jpg", "time": "16:00 – 16:30", "name": "练前加餐 · 苹果蓝莓酸奶坚果", "kcal": 210, "p": 12, "c": 25, "f": 7, "orderHint": "先吃酸奶和坚果 → 再吃带皮苹果", "items": [{"cat": "水果", "text": "苹果 180g（中等1个，带皮吃）或蓝莓 150g", "ref": "低 GI 水果稳补能量，防 19:00 练力量发软"}, {"cat": "蛋白", "text": "无糖希腊酸奶 100g + 原味无盐坚果 15g", "ref": "约 10–12 颗杏仁/核桃"}], "eatOut": "工位常备小包原味坚果 + 1 个苹果 + 1 小杯无糖酸奶，3 分钟搞定。"}, {"id": "dinner", "image": "meal-dinner.jpg", "time": "18:00 – 18:20", "name": "周一晚餐 · 清蒸鲈鱼虾仁控碳餐", "kcal": 500, "p": 46, "c": 30, "f": 15, "orderHint": "先吃 250g 青菜菌菇 → 清蒸鱼虾 → 最后半拳杂粮饭", "items": [{"cat": "蔬菜", "text": "白灼油菜 / 西兰花 / 杏鲍菇 250g（生重）", "ref": "清淡少油（≤ 8g），垫满胃部"}, {"cat": "蛋白", "text": "清蒸鲈鱼 + 白灼虾仁 共 200g（生重）", "ref": "姜丝蒸鱼鲜嫩好消化，优质蛋白拉满"}, {"cat": "控碳", "text": "杂粮饭 80–90g（熟重，仅半拳头迷你碗）", "ref": "晚饭碳水减半是压低明早空腹的关键"}], "eatOut": "外食：粤式/湘式蒸鱼配白灼菜心，米饭只吃小半碗，不淋甜蒸鱼汁拌饭。"}, {"id": "post", "time": "20:15 以后", "name": "练后收口 · 夜间轻断食护清晨空腹", "kcal": 60, "p": 6, "c": 3, "f": 2, "orderHint": "20:00 后不再碰主食、水果和零食", "items": [{"cat": "原则", "text": "练完不饿只喝温白水 300mL（最压明早空腹！）", "ref": "夜间留出约 11.5 小时轻断食，欧态早 6 点曲线最平"}, {"cat": "兜底", "text": "若明显发饿或欧态 < 4.8：仅补无糖温豆浆 150mL 或鸡蛋白 1个", "ref": "绝不吃水果、饼干、夜宵烧烤"}], "eatOut": "23:00 前睡足 7 小时比任何补剂都管用——熬夜会让明早空腹血糖直接多涨 0.5–0.8。"}]}, "tue": {"label": "周二腿日 · 全麦鸡胸三明治 + 黑椒牛里脊 + 酱牛肉", "kcal": 1870, "protein": 144, "carbs": 175, "fat": 58, "strategy": "周二是下肢大肌群「降空腹王牌日」，用全麦三明治+黑椒牛肉稳补体能，晚饭酱牛肉配蒸山药/南瓜轻松扛住练腿。", "meals": [{"id": "breakfast", "image": "meal-bf-tue.jpg", "time": "07:30 – 08:00", "name": "周二早餐 · 全麦鸡胸煎蛋三明治", "kcal": 470, "p": 34, "c": 46, "f": 16, "orderHint": "先吃几片黄瓜番茄 → 再啃三明治配牛奶", "items": [{"cat": "慢碳", "text": "100% 无糖全麦吐司 2片（共 80g）", "ref": "配料表第一位是全麦粉，别买软甜“假全麦”"}, {"cat": "蛋白", "text": "少油煎蛋 1个 + 熟鸡胸肉片 60g + 纯牛奶 250mL", "ref": "夹入生菜与番茄片，不挤甜沙拉酱（可抹少量黑胡椒/黄芥末）"}, {"cat": "纤维", "text": "生菜番茄夹心 + 旁边黄瓜片圣女果共 140g", "ref": "提前 5 分钟夹好带去公司吃超省事"}], "eatOut": "便利店/面包店：买全麦鸡胸鸡蛋三明治（把厚沙拉酱刮掉一半）+ 1 盒纯牛奶 + 黄瓜。"}, {"id": "lunch", "image": "meal-lunch-beef.jpg", "time": "12:00 – 12:30", "name": "周二午餐 · 黑椒牛里脊配番茄炒蛋", "kcal": 640, "p": 46, "c": 68, "f": 19, "orderHint": "先吃油麦菜木耳 → 牛里脊+番茄炒蛋 → 杂粮饭", "items": [{"cat": "蔬菜", "text": "蒜蓉油麦菜 + 凉拌/清炒木耳 250g（生重）", "ref": "木耳膳食纤维丰富，稳压餐后峰"}, {"cat": "蛋白", "text": "黑椒嫩煎瘦牛里脊 150g（生重）+ 少油番茄炒蛋（1蛋+半个番茄）", "ref": "番茄炒蛋不放糖、少放油，比外食热量低一半"}, {"cat": "慢碳", "text": "杂粮饭 180g（熟重，约 7 分满）", "ref": "全餐用油 ≤ 10g，餐后散步 15 分钟"}], "eatOut": "食堂/快餐：选黑椒牛肉/卤牛肉 + 番茄炒蛋（撇油）+ 清炒绿叶菜 + 2/3 碗饭。"}, {"id": "snack", "image": "meal-snack.jpg", "time": "16:00 – 16:30", "name": "练腿前加餐 · 香梨 + 水煮蛋 + 杏仁", "kcal": 210, "p": 12, "c": 26, "f": 7, "orderHint": "练腿耗糖高，4 点准时垫底不头晕", "items": [{"cat": "水果", "text": "脆梨 1 个（约 180g，带皮吃）或草莓 180g", "ref": "升糖指数仅 36，温和释放能量"}, {"cat": "蛋白", "text": "水煮蛋/卤蛋 1个 + 原味杏仁 15g（约 12 颗）", "ref": "简单耐放，通勤包里就能带"}], "eatOut": "便利店 1 颗茶叶蛋 + 1 小包每日坚果（只挑里面原味坚果不吃糖渍果干）+ 1 个梨。"}, {"id": "dinner", "image": "meal-dinner-beef.jpg", "time": "18:00 – 18:20", "name": "周二晚餐 · 酱牛肉配蒸南瓜/山药", "kcal": 490, "p": 46, "c": 32, "f": 14, "orderHint": "先吃 250g 西兰花菠菜香菇 → 酱牛肉 → 2 小块蒸南瓜", "items": [{"cat": "蔬菜", "text": "白灼西兰花 + 菠菜 + 炒香菇 250g（生重）", "ref": "清淡脆嫩，用油 ≤ 8g"}, {"cat": "蛋白", "text": "切片卤牛腱/酱牛肉 115g（熟重，约生重 160g）", "ref": "几乎纯瘦肉，越嚼越香饱腹感极强"}, {"cat": "控碳", "text": "蒸贝贝南瓜或铁棍山药 120g（熟重，约 2 小块）", "ref": "替代米饭换口味，膳食纤维更高"}], "eatOut": "熟食店买现切瘦酱牛肉 100–120g（不蘸油辣椒）+ 轻食蔬菜 + 便利店蒸玉米半根/小块南瓜。"}, {"id": "post", "time": "20:15 以后", "name": "练后收口 · 夜间轻断食护清晨空腹", "kcal": 60, "p": 6, "c": 3, "f": 2, "orderHint": "20:00 后不再碰主食、水果和零食", "items": [{"cat": "原则", "text": "练完不饿只喝温白水 300mL（最压明早空腹！）", "ref": "夜间留出约 11.5 小时轻断食，欧态早 6 点曲线最平"}, {"cat": "兜底", "text": "若明显发饿或欧态 < 4.8：仅补无糖温豆浆 150mL 或鸡蛋白 1个", "ref": "绝不吃水果、饼干、夜宵烧烤"}], "eatOut": "23:00 前睡足 7 小时比任何补剂都管用——熬夜会让明早空腹血糖直接多涨 0.5–0.8。"}]}, "wed": {"label": "周三有氧日 · 玉米豆腐脑 + 白灼虾 + 冬瓜虾仁豆腐汤", "kcal": 1720, "protein": 135, "carbs": 144, "fat": 55, "strategy": "非大力量日自动切到温和低碳模式（1720 大卡），晚餐用热腾腾的冬瓜虾仁豆腐汤 + 毛豆替代米饭，舒服又极压空腹。", "meals": [{"id": "breakfast", "image": "meal-bf-wed.jpg", "time": "07:30 – 08:00", "name": "周三早餐 · 蒸玉米茶叶蛋 + 咸豆腐脑", "kcal": 450, "p": 31, "c": 46, "f": 15, "orderHint": "先吃西兰花黄瓜 → 茶叶蛋和豆腐脑 → 最后啃玉米", "items": [{"cat": "慢碳", "text": "蒸黄甜玉米 140g（熟重，1 中根）", "ref": "避开高升糖糯玉米，选甜玉米更稳糖"}, {"cat": "蛋白", "text": "茶叶蛋 2个 + 咸味嫩豆腐脑 200g（清汤紫菜葱花）", "ref": "关键：豆腐脑绝不要勾厚淀粉卤、别泼红油"}, {"cat": "纤维", "text": "白灼西兰花 + 拍黄瓜 120g（生重）", "ref": "标准中式早餐，暖胃又控糖"}], "eatOut": "早餐铺点「清汤豆腐脑（嘱咐别放淀粉卤）+ 2 茶叶蛋」，配便利店 1 根蒸甜玉米和 1 根黄瓜。"}, {"id": "lunch", "image": "meal-lunch.jpg", "time": "12:00 – 12:30", "name": "周三午餐 · 白灼基围虾香煎豆腐", "kcal": 610, "p": 45, "c": 62, "f": 18, "orderHint": "先吃满碗西兰花青菜 → 虾和豆腐 → 6 分满杂粮饭", "items": [{"cat": "蔬菜", "text": "蒜蓉西兰花 + 清炒空心菜/油菜 250g（生重）", "ref": "用油 ≤ 10g"}, {"cat": "蛋白", "text": "白灼基围虾 180g（带壳约 240g）+ 少油煎北豆腐 100g", "ref": "蘸生抽醋小米辣，零油负担"}, {"cat": "慢碳", "text": "杂粮饭 160g（熟重，约 6 分满碗）", "ref": "吃完散步 15 分钟稳压午后峰"}], "eatOut": "食堂/快餐：白灼虾或清蒸鱼 + 家常豆腐 + 清炒青菜 + 半碗多一点米饭。"}, {"id": "snack", "image": "meal-snack.jpg", "time": "16:00 – 16:30", "name": "下午轻加餐 · 蓝莓/草莓 + 原味坚果", "kcal": 170, "p": 6, "c": 18, "f": 9, "orderHint": "有氧日加餐更轻盈，不加额外主食", "items": [{"cat": "水果", "text": "新鲜蓝莓或草莓 150g（1小盒）", "ref": "花青素丰富，欧态曲线几乎纹丝不动"}, {"cat": "好油", "text": "原味无盐核桃/杏仁 15g + 无糖淡茶/黑咖啡", "ref": "解馋提神不升糖"}], "eatOut": "咖啡店美式/无糖拿铁 + 1 小包原味坚果 + 小盒蓝莓。"}, {"id": "dinner", "image": "meal-dinner.jpg", "time": "18:00 – 18:20", "name": "周三晚餐 · 冬瓜虾仁豆腐汤 + 盐水毛豆", "kcal": 440, "p": 48, "c": 16, "f": 13, "orderHint": "今晚不吃米饭，用毛豆和热汤吃得舒舒服服", "items": [{"cat": "蔬菜", "text": "冬瓜 150g + 白灼生菜/油麦菜 200g（生重）", "ref": "清甜利水，用油 ≤ 6g"}, {"cat": "蛋白", "text": "鲜虾仁 180g（生重）+ 嫩豆腐 120g 滚清汤", "ref": "喝汤吃肉超满足，几乎零精制碳水"}, {"cat": "极低碳", "text": "盐水煮毛豆 80g（去壳仁约 40g）", "ref": "高纤维植物蛋白，稳压今晚 35 分钟快走与次日空腹"}], "eatOut": "外食：清汤海鲜豆腐煲 + 白灼生菜 + 1 小碟盐水毛豆（不点米饭和炒粉）。"}, {"id": "post", "time": "20:00 以后", "name": "夜间收口 · 彻底空腹迎好睡眠", "kcal": 50, "p": 5, "c": 2, "f": 0, "orderHint": "20:00 后闭嘴只喝水，睡前 1 小时少喝防起夜", "items": [{"cat": "原则", "text": "20:00 后不再进食，配合 23:00 前入睡", "ref": "稳住夜间肝脏糖异生，明早起床看欧态空腹回落"}, {"cat": "兜底", "text": "若实在饿得睡不着：仅喝半杯温无糖豆浆 150mL", "ref": "切忌晚上喝酒撸串，酒精会诱发次日血糖反跳"}], "eatOut": "有氧/休整日晚上最容易嘴馋，刷完牙早点离开客厅就是最好控糖法。"}]}, "thu": {"label": "周四拉日 · 虾仁荞麦汤面 + 去皮鸡腿 + 嫩煎鸡腿南瓜", "kcal": 1860, "protein": 140, "carbs": 175, "fat": 58, "strategy": "周四早上来一碗热乎乎的虾仁青菜荞麦汤面换换口味（记住先吃菜和虾蛋再吃面），晚饭控碳后 19:00 练背+坡度走。", "meals": [{"id": "breakfast", "image": "meal-bf-thu.jpg", "time": "07:30 – 08:00", "name": "周四早餐 · 虾仁荷包蛋青菜荞麦汤面", "kcal": 460, "p": 33, "c": 48, "f": 14, "orderHint": "先捞碗里一半青菜和虾仁鸡蛋吃 → 最后吃荞麦面", "items": [{"cat": "慢碳", "text": "100% 纯荞麦面（干重 45g，煮熟约 120g）", "ref": "一定选配料表纯荞麦或荞麦占比 ≥70%，别买普通挂面"}, {"cat": "蛋白", "text": "鲜虾仁 80g（约 6–7 只）+ 清汤荷包蛋 1个", "ref": "清汤加姜丝葱花和少许生抽，清鲜暖胃"}, {"cat": "纤维", "text": "小油菜 + 菠菜 180g（生重，铺满半碗）", "ref": "面量严格按 45g 干面控制，靠大量青菜撑饱"}], "eatOut": "面馆替代：点清汤鲜虾云吞面时嘱咐「面只要 1/3、加双倍青菜 + 1 颗荷包蛋」，不喝浓猪油汤底。"}, {"id": "lunch", "image": "meal-lunch.jpg", "time": "12:00 – 12:30", "name": "周四午餐 · 去皮卤鸡腿配海带芽菜", "kcal": 630, "p": 44, "c": 68, "f": 19, "orderHint": "先吃菠菜和凉拌海带 → 去皮鸡腿 → 杂粮饭", "items": [{"cat": "蔬菜", "text": "清炒菠菜/菜心 200g + 凉拌海带丝/黄豆芽 100g", "ref": "海带可溶性纤维极佳，全餐控油 ≤ 10g"}, {"cat": "蛋白", "text": "去皮卤鸡腿/白切鸡腿 160g（生去骨重，熟约 120g）+ 卤豆腐 60g", "ref": "鸡腿比鸡胸嫩得多，去皮后脂肪极低"}, {"cat": "慢碳", "text": "杂粮饭 180g（熟重，约 7 分满）", "ref": "饭后溜达 10–15 分钟"}], "eatOut": "中式快餐/隆江猪脚饭店：点去皮卤鸡腿（不淋肥肉汁）+ 卤豆腐 + 双份清烫青菜 + 2/3 碗饭。"}, {"id": "snack", "image": "meal-snack.jpg", "time": "16:00 – 16:30", "name": "练背前加餐 · 柚子/橙子 + 酸奶腰果", "kcal": 210, "p": 11, "c": 26, "f": 7, "orderHint": "酸奶坚果先垫底，柚子清爽不腻", "items": [{"cat": "水果", "text": "红心柚子 200g（约 2 瓣）或橙子 1 个（约 180g）", "ref": "直接吃果肉，绝对不榨汁"}, {"cat": "蛋白", "text": "无糖酸奶 100g + 原味腰果/杏仁 15g", "ref": "19:00 拉背力气满满"}], "eatOut": "水果切盒选柚子/橙子 + 1 杯无糖酸奶 + 小包原味坚果。"}, {"id": "dinner", "image": "meal-dinner-beef.jpg", "time": "18:00 – 18:20", "name": "周四晚餐 · 嫩煎去皮鸡腿/瘦牛肉 + 贝贝南瓜", "kcal": 500, "p": 46, "c": 30, "f": 16, "orderHint": "先吃 250g 菠菜蘑菇 → 主菜瘦肉 → 最后吃南瓜", "items": [{"cat": "蔬菜", "text": "蒜蓉菠菜 + 白灼西兰花 + 口蘑 250g（生重）", "ref": "用油 ≤ 8g"}, {"cat": "蛋白", "text": "蒜香煎去皮鸡腿排 160g（生重）或卤牛腱 115g（熟重）", "ref": "双面少油煎香，配黑胡椒海盐超级好吃"}, {"cat": "控碳", "text": "蒸贝贝南瓜 120g（熟重，约 2 小块）", "ref": "甜糯低升糖，满足晚间想吃点甜的欲望"}], "eatOut": "轻食外卖：黑椒鸡腿排/牛肉温沙拉（选油醋汁）+ 烤南瓜 100g + 双倍绿叶菜。"}, {"id": "post", "time": "20:15 以后", "name": "练后收口 · 夜间轻断食护清晨空腹", "kcal": 60, "p": 6, "c": 3, "f": 2, "orderHint": "20:00 后不再碰主食、水果和零食", "items": [{"cat": "原则", "text": "练完不饿只喝温白水 300mL（最压明早空腹！）", "ref": "夜间留出约 11.5 小时轻断食，欧态早 6 点曲线最平"}, {"cat": "兜底", "text": "若明显发饿或欧态 < 4.8：仅补无糖温豆浆 150mL 或鸡蛋白 1个", "ref": "绝不吃水果、饼干、夜宵烧烤"}], "eatOut": "23:00 前睡足 7 小时比任何补剂都管用——熬夜会让明早空腹血糖直接多涨 0.5–0.8。"}]}, "fri": {"label": "周五全身日 · 控糖杂粮煎饼 + 清蒸鱼 + 香煎三文鱼/巴沙鱼", "kcal": 1850, "protein": 141, "carbs": 173, "fat": 58, "strategy": "周五打工人解馋日！早上直接吃楼下改造版「去薄脆双蛋生菜杂粮煎饼」，晚上全身大肌群再刷一次糖原迎周末。", "meals": [{"id": "breakfast", "image": "meal-bf-fri.jpg", "time": "07:30 – 08:00", "name": "周五早餐 · 控糖杂粮煎饼 + 黑豆浆", "kcal": 465, "p": 31, "c": 49, "f": 16, "orderHint": "买煎饼记住 3 句暗号：不要薄脆、少刷酱、双蛋双倍生菜！", "items": [{"cat": "慢碳", "text": "绿豆/小米杂粮煎饼皮 1张（约 70g，严禁加炸薄脆/油条！）", "ref": "去掉那块油炸薄脆，热量直接少 220 大卡且升糖慢一半"}, {"cat": "蛋白", "text": "煎饼摊双鸡蛋 + 无糖黑豆浆 300mL", "ref": "少刷甜面酱/腐乳酱，可加葱花香菜提味"}, {"cat": "纤维", "text": "煎饼夹双倍生菜 + 旁边啃黄瓜条小番茄 100g", "ref": "先啃几根黄瓜再咬煎饼，解馋又稳糖"}], "eatOut": "楼下煎饼摊直接现买现改：杂粮皮 + 双蛋 + 满生菜 + 不要薄脆 + 少酱 + 便利店无糖黑豆浆。"}, {"id": "lunch", "image": "meal-lunch.jpg", "time": "12:00 – 12:30", "name": "周五午餐 · 清蒸鲈鱼/鲷鱼配卤蛋", "kcal": 620, "p": 46, "c": 67, "f": 17, "orderHint": "先吃空心菜蘑菇 → 清蒸鱼+卤蛋 → 杂粮饭", "items": [{"cat": "蔬菜", "text": "蒜蓉空心菜/菜心 + 炒平菇 250g（生重）", "ref": "用油 ≤ 10g"}, {"cat": "蛋白", "text": "清蒸鲈鱼/鲷鱼 200g（生重）+ 卤蛋 1个", "ref": "高蛋白低脂，补足 Omega-3 改善胰岛素敏感性"}, {"cat": "慢碳", "text": "杂粮饭 180g（熟重，约 7 分满）", "ref": "饭后快走 15 分钟"}], "eatOut": "快餐/食堂：清蒸鱼（或酸菜鱼只吃鱼片不喝油汤）+ 1 颗卤蛋 + 清炒时蔬 + 2/3 碗饭。"}, {"id": "snack", "image": "meal-snack.jpg", "time": "16:00 – 16:30", "name": "练前加餐 · 草莓 + 卤蛋 + 杏仁", "kcal": 205, "p": 12, "c": 24, "f": 7, "orderHint": "周五下午抗困又抗饿，别碰办公室奶茶蛋糕", "items": [{"cat": "水果", "text": "新鲜草莓 180g 或苹果 1 个（170g）", "ref": "低糖清爽"}, {"cat": "蛋白", "text": "卤蛋 1个（或无糖酸奶 100g）+ 原味杏仁 15g", "ref": "撑住周五晚全身循环力量"}], "eatOut": "水果店小盒草莓 + 便利店茶叶蛋 + 随身原味坚果。"}, {"id": "dinner", "image": "meal-dinner.jpg", "time": "18:00 – 18:20", "name": "周五晚餐 · 香煎巴沙鱼/三文鱼控碳餐", "kcal": 500, "p": 46, "c": 30, "f": 16, "orderHint": "先吃芦笋西兰花 → 嫩煎鱼排 → 最后半拳杂粮饭", "items": [{"cat": "蔬菜", "text": "白灼芦笋 + 西兰花 + 圣女果 250g（生重）", "ref": "撒黑胡椒柠檬汁超爽口"}, {"cat": "蛋白", "text": "香煎巴沙鱼 200g（生重）或三文鱼 150g + 虾仁 60g", "ref": "三文鱼本身含好油脂，煎时只需刷薄油 2g"}, {"cat": "控碳", "text": "杂粮饭 80g（熟重，仅半拳头）", "ref": "19:00 完成工作日收官全身循环"}], "eatOut": "日料/轻食：盐烤青花鱼/三文鱼 + 海藻沙拉 + 蒸蔬菜 + 3 勺米饭（别点甜照烧汁和天妇罗）。"}, {"id": "post", "time": "20:15 以后", "name": "练后收口 · 夜间轻断食护清晨空腹", "kcal": 60, "p": 6, "c": 3, "f": 2, "orderHint": "20:00 后不再碰主食、水果和零食", "items": [{"cat": "原则", "text": "练完不饿只喝温白水 300mL（最压明早空腹！）", "ref": "夜间留出约 11.5 小时轻断食，欧态早 6 点曲线最平"}, {"cat": "兜底", "text": "若明显发饿或欧态 < 4.8：仅补无糖温豆浆 150mL 或鸡蛋白 1个", "ref": "绝不吃水果、饼干、夜宵烧烤"}], "eatOut": "23:00 前睡足 7 小时比任何补剂都管用——熬夜会让明早空腹血糖直接多涨 0.5–0.8。"}]}, "sat": {"label": "周六长有氧日 · 蒸红薯希腊酸奶 + 瘦猪里脊 + 清汤麻辣烫", "kcal": 1720, "protein": 135, "carbs": 146, "fat": 56, "strategy": "周末睡个好觉不赶时间：早饭吃红薯配蓝莓希腊酸奶，晚饭来一碗高蛋白清汤麻辣烫（魔芋替面条），痛快又掉秤。", "meals": [{"id": "breakfast", "image": "meal-bf-sat.jpg", "time": "08:00 – 08:45", "name": "周六早餐 · 蒸红薯 + 蓝莓希腊酸奶", "kcal": 455, "p": 30, "c": 50, "f": 14, "orderHint": "先吃黄瓜小番茄和鸡蛋 → 再吃蓝莓酸奶与红薯", "items": [{"cat": "慢碳", "text": "蒸红薯或紫薯 140g（熟重，约 1 中小个，千万别烤得流糖油！）", "ref": "蒸红薯升糖指数比烤红薯低一大截"}, {"cat": "蛋白", "text": "无糖希腊酸奶 200g（配蓝莓 80g）+ 水煮蛋 1个", "ref": "像甜品一样好吃，却零添加糖、高蛋白"}, {"cat": "纤维", "text": "黄瓜片 + 小番茄 120g", "ref": "周末早起 10 分钟端上桌"}], "eatOut": "家里电饭煲定时蒸红薯最省事；外食可买蒸红薯 + 盒装无糖希腊酸奶 + 1 颗水煮蛋。"}, {"id": "lunch", "image": "meal-lunch-beef.jpg", "time": "12:00 – 12:30", "name": "周六午餐 · 青椒木耳炒瘦猪里脊", "kcal": 615, "p": 44, "c": 62, "f": 19, "orderHint": "先吃娃娃菜和青椒木耳 → 瘦猪里脊 → 6 分满杂粮饭", "items": [{"cat": "蔬菜", "text": "白灼娃娃菜 180g + 青椒木耳配菜 80g（生重）", "ref": "家常下饭又清爽，控油 ≤ 10g"}, {"cat": "蛋白", "text": "瘦猪里脊肉片 150g（生重）+ 紫菜蛋花汤（1个蛋）", "ref": "猪里脊脂肪极低、富含维 B1，换掉鸡牛鱼解馋"}, {"cat": "慢碳", "text": "杂粮饭 160g（熟重，约 6 分满碗）", "ref": "午后精力充沛去刷 45–50 分钟长坡走"}], "eatOut": "家常菜馆：点青椒炒瘦肉丝（嘱咐少油）+ 白灼娃娃菜 + 紫菜蛋汤 + 半碗多米饭。"}, {"id": "snack", "image": "meal-snack.jpg", "time": "16:00 – 16:30", "name": "周末轻加餐 · 小番茄 + 开心果 + 黑咖啡", "kcal": 165, "p": 7, "c": 16, "f": 8, "orderHint": "轻松防嘴馋，绝不碰奶茶甜点", "items": [{"cat": "水果", "text": "圣女果/小番茄 180g 或半个苹果（100g）", "ref": "低卡高维C"}, {"cat": "好油", "text": "原味无盐开心果 15g（约 20 颗）+ 美式/无糖茶", "ref": "剥壳吃得慢，满足感强"}], "eatOut": "逛街进咖啡店只点美式或无糖拿铁，随身带 1 小包原味坚果。"}, {"id": "dinner", "image": "meal-dinner-beef.jpg", "time": "18:00 – 18:20", "name": "周六晚餐 · 清汤高蛋白麻辣烫/关东煮", "kcal": 435, "p": 49, "c": 16, "f": 15, "orderHint": "清汤不喝汤、麻酱只放半勺，魔芋结替代方便面！", "items": [{"cat": "蔬菜", "text": "菠菜 / 茼蒿 / 生菜 / 金针菇 / 鲜香菇 共 280g（生重）", "ref": "挑满一大盆绿叶菜和菌菇"}, {"cat": "蛋白", "text": "鲜切瘦牛肉 150g + 鹌鹑蛋 4颗（或鸡蛋1个）+ 冻豆腐/千张 80g", "ref": "避开高淀粉鱼丸蟹棒、油炸响铃卷和培根"}, {"cat": "极低碳", "text": "魔芋丝/魔芋结 150g（几乎零升糖）或半根小玉米", "ref": "蘸蒜泥小米辣陈醋+极少生抽，痛快又不升糖"}], "eatOut": "杨国福/张亮/街边麻辣烫选「清汤/番茄汤（不喝汤）」，按上面清单拿菜，外卖也能完美执行！"}, {"id": "post", "time": "20:00 以后", "name": "夜间收口 · 彻底空腹迎好睡眠", "kcal": 50, "p": 5, "c": 2, "f": 0, "orderHint": "20:00 后闭嘴只喝水，睡前 1 小时少喝防起夜", "items": [{"cat": "原则", "text": "20:00 后不再进食，配合 23:00 前入睡", "ref": "稳住夜间肝脏糖异生，明早起床看欧态空腹回落"}, {"cat": "兜底", "text": "若实在饿得睡不着：仅喝半杯温无糖豆浆 150mL", "ref": "切忌晚上喝酒撸串，酒精会诱发次日血糖反跳"}], "eatOut": "有氧/休整日晚上最容易嘴馋，刷完牙早点离开客厅就是最好控糖法。"}]}, "sun": {"label": "周日休整日 · 中式控糖早茶 + 潮汕清汤牛肉 + 番茄金针菇瘦牛", "kcal": 1730, "protein": 137, "carbs": 146, "fat": 56, "strategy": "周日全家聚餐也能轻松稳糖：早上两颗全麦小笼包配白灼菜心仪式感拉满，中午潮汕牛肉火锅，晚上番茄瘦牛豆腐锅，吃好睡饱复盘一周趋势。", "meals": [{"id": "breakfast", "image": "meal-bf-sun.jpg", "time": "08:00 – 08:45", "name": "周日早餐 · 中式控糖早茶（全麦包+菜心）", "kcal": 455, "p": 30, "c": 49, "f": 15, "orderHint": "先吃满满一盘白灼菜心 → 水煮蛋 → 最后细嚼 2 个全麦鲜肉包", "items": [{"cat": "慢碳", "text": "全麦/杂粮鲜肉小笼包 2个（共约 90g）", "ref": "限量 2 个过足包子瘾，避开流沙包、叉烧包和肠粉"}, {"cat": "蛋白", "text": "水煮鸡蛋 1个 + 无糖热豆浆 300mL", "ref": "豆浆与菜心先行铺底，稳住包子皮的升糖速度"}, {"cat": "纤维", "text": "白灼广东菜心 / 生菜 180g（生重，滴少量生抽）", "ref": "周末早茶仪式感满格，实测欧态曲线照样漂亮"}], "eatOut": "早茶店点单：白灼菜心（必点先吃！）+ 鲜肉蒸包/烧麦限量 2 颗 + 茶叶蛋/白灼虾 + 热普洱茶。"}, {"id": "lunch", "image": "meal-lunch-beef.jpg", "time": "12:00 – 12:30", "name": "周日午餐 · 潮汕清汤牛肉火锅（控糖天花板）", "kcal": 620, "p": 48, "c": 60, "f": 19, "orderHint": "先涮 1 盘青菜菌菇 → 狂吃鲜牛肉+豆腐 → 最后吃半碗杂粮/半根玉米", "items": [{"cat": "蔬菜", "text": "西洋菜 / 茼蒿 / 生菜 / 萝卜菌菇 280g（生重）", "ref": "牛骨清汤锅底，零重油负担"}, {"cat": "蛋白", "text": "鲜切吊龙/嫩肉/匙柄 160g（生重）+ 鲜豆腐 80g", "ref": "蘸料用生抽+陈醋+蒜蓉+芹菜粒+小米辣（别挖两大勺高油沙茶酱）"}, {"cat": "慢碳", "text": "杂粮饭 150g（熟重）或火锅煮甜玉米 1 根", "ref": "周末约朋友吃潮汕牛肉完全不用躲局，吃完散步 20 分钟"}], "eatOut": "朋友聚餐首选潮汕牛肉火锅或清汤椰子鸡（椰子水少喝），人人吃得开心你还能稳控血糖！"}, {"id": "snack", "image": "meal-snack.jpg", "time": "16:00 – 16:30", "name": "周日轻加餐 · 桃子/半个橙子 + 酸奶核桃", "kcal": 175, "p": 9, "c": 19, "f": 7, "orderHint": "顺手采购下周控糖食材", "items": [{"cat": "水果", "text": "脆桃 1 个（160g）或蓝莓 130g", "ref": "低糖应季水果"}, {"cat": "蛋白", "text": "无糖酸奶 100g + 原味核桃 2 个（15g）", "ref": "平稳过渡到晚餐"}], "eatOut": "超市采购顺手补齐下周鸡蛋、纯燕麦、全麦吐司、荞麦面、鸡/牛/鱼虾和绿叶菜。"}, {"id": "dinner", "image": "meal-dinner-beef.jpg", "time": "18:00 – 18:20", "name": "周日晚餐 · 番茄金针菇瘦牛豆腐锅", "kcal": 430, "p": 45, "c": 16, "f": 15, "orderHint": "一锅出超省事：番茄熬底不放糖，配 3 勺杂粮饭收尾", "items": [{"cat": "蔬菜", "text": "鲜番茄 1个 + 金针菇 100g + 娃娃菜/油麦菜 200g（生重）", "ref": "自然酸甜开胃，用油 ≤ 6g"}, {"cat": "蛋白", "text": "去肥瘦牛肉卷 160g（生重）+ 嫩豆腐 100g", "ref": "选肥瘦比 <15% 的瘦牛卷，撇掉表面浮油"}, {"cat": "极低碳", "text": "杂粮饭 50g（熟重，约 3 勺）或不吃主食", "ref": "饭后轻松散步 20 分钟 + 复盘本周欧态空腹均值"}], "eatOut": "外卖点番茄肥牛米线时备注「不要米线换双份娃娃菜/豆腐+少油」，同样 100% 合规。"}, {"id": "post", "time": "20:00 以后", "name": "夜间收口 · 彻底空腹迎好睡眠", "kcal": 50, "p": 5, "c": 2, "f": 0, "orderHint": "20:00 后闭嘴只喝水，睡前 1 小时少喝防起夜", "items": [{"cat": "原则", "text": "20:00 后不再进食，配合 23:00 前入睡", "ref": "稳住夜间肝脏糖异生，明早起床看欧态空腹回落"}, {"cat": "兜底", "text": "若实在饿得睡不着：仅喝半杯温无糖豆浆 150mL", "ref": "切忌晚上喝酒撸串，酒精会诱发次日血糖反跳"}], "eatOut": "有氧/休整日晚上最容易嘴馋，刷完牙早点离开客厅就是最好控糖法。"}]}}, "overtime": ["16:30 加餐升级：在原有水果+坚果基础上多加 1 片无糖全麦吐司（40g）或半根玉米（80g），防止 19:00 练力量发软。", "19:00 直接进健身房：完成 30–40 分钟器械力量（前 2 周每项 2 组）+ 15 分钟快走，累了就减量不硬撑。", "20:10 练后轻盈晚餐：吃「鱼虾 200g 或酱牛肉 115g + 250g 清烫青菜」，主食只吃 0–50g 杂粮饭（熟重），20:40 前吃完。"], "swaps": [{"base": "杂粮饭 100g（熟重）", "swaps": "≈ 干燕麦片 30g ≈ 蒸甜玉米 130g（熟） ≈ 蒸红薯/紫薯 110g（熟） ≈ 蒸山药/贝贝南瓜 150g（熟） ≈ 100%全麦吐司 1.2片（50g） ≈ 干纯荞麦面 35g"}, {"base": "去皮鸡胸肉 150g（生重）", "swaps": "≈ 去皮鸡腿肉 160g ≈ 瘦牛里脊/猪里脊 150g ≈ 熟酱牛肉 110g ≈ 鲜虾仁/巴沙鱼 190g ≈ 鲈鱼/鲷鱼 200g ≈ 鸡蛋 3个+100g北豆腐"}, {"base": "绿叶菜 250g（生重）", "swaps": "西兰花 / 油麦菜 / 生菜 / 广东菜心 / 菠菜 / 娃娃菜 / 空心菜 / 黄瓜 / 西葫芦 / 菌菇 / 番茄任意混搭；注意土豆、莲藕、山药、南瓜算主食不算菜！"}, {"base": "原味坚果 15g", "swaps": "≈ 杏仁 12 颗 ≈ 核桃 2 个 ≈ 腰果 10 颗 ≈ 开心果 20 颗（严禁油炸花生米、琥珀核桃、糖渍坚果）"}], "images": {"chest-press-machine.jpg": "images/chest-press-machine.jpg", "incline-dumbbell-press.jpg": "images/incline-dumbbell-press.jpg", "cable-chest-fly.jpg": "images/cable-chest-fly.jpg", "dumbbell-lateral-raise.jpg": "images/dumbbell-lateral-raise.jpg", "cable-triceps-pushdown.jpg": "images/cable-triceps-pushdown.jpg", "leg-press.jpg": "images/leg-press.jpg", "goblet-squat.jpg": "images/goblet-squat.jpg", "leg-curl.jpg": "images/leg-curl.jpg", "calf-raise.jpg": "images/calf-raise.jpg", "plank-hold.jpg": "images/plank-hold.jpg", "face-pull.jpg": "images/face-pull.jpg", "back-extension.jpg": "images/back-extension.jpg", "lat-pulldown.jpg": "images/lat-pulldown.jpg?v=2", "seated-cable-row.jpg": "images/seated-cable-row.jpg", "reverse-pec-deck.jpg": "images/reverse-pec-deck.jpg", "dumbbell-curl.jpg": "images/dumbbell-curl.jpg", "neutral-lat-pulldown.jpg": "images/neutral-lat-pulldown.jpg?v=2", "incline-treadmill.jpg": "images/incline-treadmill.jpg", "meal-bf-mon.jpg": "images/meal-bf-mon.jpg", "meal-bf-tue.jpg": "images/meal-bf-tue.jpg", "meal-bf-wed.jpg": "images/meal-bf-wed.jpg", "meal-bf-thu.jpg": "images/meal-bf-thu.jpg", "meal-bf-fri.jpg": "images/meal-bf-fri.jpg", "meal-bf-sat.jpg": "images/meal-bf-sat.jpg", "meal-bf-sun.jpg": "images/meal-bf-sun.jpg", "meal-lunch.jpg": "images/meal-lunch.jpg", "meal-lunch-beef.jpg": "images/meal-lunch-beef.jpg", "meal-snack.jpg": "images/meal-snack.jpg", "meal-dinner.jpg": "images/meal-dinner.jpg", "meal-dinner-beef.jpg": "images/meal-dinner-beef.jpg"}, "offline": false};
+    const STORAGE_KEY = 'sugar_control_plan_v2';
+
+    function detectTodayKey() {
+      const map = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+      return map[new Date().getDay()] || 'mon';
+    }
+    const TODAY_KEY = detectTodayKey();
+
+    let state = {
+      activeDay: TODAY_KEY,
+      viewMode: 'all',
+      starterMode: true,
+      meals: {},
+      water: {},
+      sets: {},
+      weights: {},
+      cardioDone: {},
+      cardioChecklist: {},
+      logs: [
+        { date: '基线 12-17', fbg: 6.67, weight: 170.0 }
+      ]
+    };
+
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('sugar_control_plan_v1');
+      if (raw) {
+        const p = JSON.parse(raw);
+        if (typeof p.starterMode !== 'boolean') p.starterMode = true;
+        state = Object.assign(state, p);
+      }
+    } catch (e) {}
+
+    const hashKey = location.hash.replace('#', '');
+    if (DATA.days.some(d => d.key === hashKey)) state.activeDay = hashKey;
+
+    function save() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 2100);
+    }
+
+    function getDay(key) {
+      return DATA.days.find(d => d.key === key) || DATA.days[0];
+    }
+
+    function getDiet(dayKey) {
+      return DATA.dailyDiets[dayKey] || DATA.dailyDiets.mon;
+    }
+
+    function getMealDone(dayKey, mealId) {
+      return !!(state.meals[dayKey] && state.meals[dayKey][mealId]);
+    }
+
+    function getWaterArr(dayKey) {
+      const a = state.water[dayKey];
+      return (Array.isArray(a) && a.length === 8) ? a.slice() : Array(8).fill(false);
+    }
+
+    function effectiveSets(ex) {
+      return state.starterMode ? Math.min(2, ex.sets) : ex.sets;
+    }
+
+    function effectiveRepsLabel(ex) {
+      if (!state.starterMode || ex.sets <= 2) return ex.repsLabel;
+      return ex.repsLabel.replace(ex.sets + ' ×', '2 ×');
+    }
+
+    function getSetArr(dayKey, ex) {
+      const k = dayKey + '__' + ex.id;
+      const targetLen = effectiveSets(ex);
+      const a = state.sets[k];
+      if (!Array.isArray(a)) return Array(targetLen).fill(false);
+      const out = Array(targetLen).fill(false);
+      for (let i = 0; i < Math.min(a.length, targetLen); i++) out[i] = !!a[i];
+      return out;
+    }
+
+    function getCardioItemsArr(day) {
+      const a = state.cardioChecklist[day.key];
+      const len = (day.cardioItems || []).length;
+      return (Array.isArray(a) && a.length === len) ? a.slice() : Array(len).fill(false);
+    }
+
+    function calcDayProgress(day) {
+      const diet = getDiet(day.key);
+      const mealTotal = diet.meals.length;
+      const mealDone = diet.meals.filter(m => getMealDone(day.key, m.id)).length;
+
+      let workTotal = 0, workDone = 0;
+      if (day.exercises && day.exercises.length) {
+        day.exercises.forEach(ex => {
+          workTotal += effectiveSets(ex);
+          workDone += getSetArr(day.key, ex).filter(Boolean).length;
+        });
+        if (day.cardio) {
+          workTotal += 1;
+          if (state.cardioDone[day.key]) workDone += 1;
+        }
+      } else if (day.cardioItems) {
+        workTotal = day.cardioItems.length;
+        workDone = getCardioItemsArr(day).filter(Boolean).length;
+      }
+      const total = mealTotal + workTotal;
+      const done = mealDone + workDone;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      return { mealDone, mealTotal, workDone, workTotal, pct, completed: total > 0 && done === total };
+    }
+
+    function renderWeekBar() {
+      const bar = document.getElementById('weekBar');
+      bar.innerHTML = '';
+      DATA.days.forEach(d => {
+        const prog = calcDayProgress(d);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'day-tab' + (d.key === state.activeDay ? ' active' : '') + (d.key === TODAY_KEY ? ' today' : '') + (prog.completed ? ' done' : '');
+        btn.innerHTML = `<span class="d-name">${d.dayShort}</span><span class="d-tag">${prog.completed ? '✓完成' : d.tagShort}</span>`;
+        btn.addEventListener('click', () => {
+          state.activeDay = d.key;
+          save();
+          history.replaceState(null, '', '#' + d.key);
+          renderAll();
+        });
+        bar.appendChild(btn);
+      });
+    }
+
+    function catClass(cat) {
+      if (/蛋白/.test(cat)) return 'protein';
+      if (/碳|水果/.test(cat)) return 'carb';
+      if (/菜|纤维/.test(cat)) return 'veg';
+      return '';
+    }
+
+    function renderDiet(day) {
+      const diet = getDiet(day.key);
+      document.getElementById('dietTypeBadge').textContent = diet.label;
+
+      document.getElementById('macroCard').innerHTML = `
+        <div class="macro-grid">
+          <div class="macro-item"><div class="macro-num orange">${diet.kcal}</div><div class="macro-lbl">今日大卡</div></div>
+          <div class="macro-item"><div class="macro-num emerald">${diet.protein}g</div><div class="macro-lbl">优质蛋白</div></div>
+          <div class="macro-item"><div class="macro-num blue">${diet.carbs}g</div><div class="macro-lbl">低GI碳水</div></div>
+          <div class="macro-item"><div class="macro-num">${diet.fat}g</div><div class="macro-lbl">优质脂肪</div></div>
+        </div>
+        <div class="order-rule">✅ 进餐铁律：① 先吃青菜（5分钟） → ② 再吃肉蛋豆 → ③ 最后吃主食（稳降餐后峰值 1.0–1.5）</div>
+        <div class="macro-strategy">${diet.strategy}</div>
+        <div class="protein-guard">⚠️ <strong>蛋白安全前提：</strong>135–140g 适合肝肾正常、无痛风者；若抽血有肾功能异常/蛋白尿/严重高尿酸，全天蛋白需降到 <strong>80–95g</strong> 并减少红肉海鲜。</div>
+      `;
+
+      const mealList = document.getElementById('mealList');
+      mealList.innerHTML = '';
+      diet.meals.forEach(m => {
+        const eaten = getMealDone(day.key, m.id);
+        const card = document.createElement('div');
+        card.className = 'meal-card' + (eaten ? ' eaten' : '');
+        const itemsHtml = m.items.map(it => `
+          <div class="food-row">
+            <span class="food-cat ${catClass(it.cat)}">${it.cat}</span>
+            <div>
+              <div class="food-main">${it.text}</div>
+              <div class="food-ref">${it.ref}</div>
+            </div>
+          </div>
+        `).join('');
+        const photoSrc = m.image ? (DATA.images[m.image] || ('images/' + m.image)) : '';
+        const photoHtml = photoSrc ? `
+          <div class="meal-photo" data-img="${photoSrc}" data-cap="${m.time} · ${m.name}（分量实拍参考）">
+            <img src="${photoSrc}" alt="${m.name}实拍分量参考图" loading="lazy" />
+            <span class="meal-photo-badge">📸 分量实拍参考 · 点图放大</span>
+          </div>
+        ` : '';
+        card.innerHTML = `
+          <div class="meal-top">
+            <div class="meal-left">
+              <input type="checkbox" class="meal-cb" data-meal="${m.id}" ${eaten ? 'checked' : ''} aria-label="完成${m.name}" />
+              <div>
+                <div class="meal-time">⏰ ${m.time}</div>
+                <div class="meal-name">${m.name}</div>
+              </div>
+            </div>
+            <div class="meal-macros">
+              <span class="m-chip kcal">${m.kcal}kcal</span>
+              <span class="m-chip">蛋${m.p}g</span>
+              <span class="m-chip">碳${m.c}g</span>
+              <span class="m-chip">脂${m.f}g</span>
+            </div>
+          </div>
+          ${photoHtml}
+          <div class="food-rows">${itemsHtml}</div>
+          <div class="meal-order-hint">🍽 顺序：${m.orderHint}</div>
+          <details class="sub-detail">
+            <summary>🍱 食堂 / 外卖 / 便利店怎么买？（点击展开）</summary>
+            <p>${m.eatOut}</p>
+          </details>
+        `;
+        mealList.appendChild(card);
+      });
+
+      const waterArr = getWaterArr(day.key);
+      const cupsDone = waterArr.filter(Boolean).length;
+      document.getElementById('waterStat').textContent = `${cupsDone * 300} / 2,400 mL`;
+      const wg = document.getElementById('waterGrid');
+      wg.innerHTML = '';
+      waterArr.forEach((filled, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'cup-btn' + (filled ? ' filled' : '');
+        b.textContent = filled ? `✓${(idx+1)*300}` : `第${idx+1}杯`;
+        b.addEventListener('click', () => {
+          const arr = getWaterArr(day.key);
+          arr[idx] = !arr[idx];
+          state.water[day.key] = arr;
+          save();
+          renderAll();
+        });
+        wg.appendChild(b);
+      });
+
+      document.getElementById('overtimeList').innerHTML = DATA.overtime.map((t, i) => `<div><strong>${i+1}.</strong> ${t}</div>`).join('');
+      document.getElementById('swapList').innerHTML = DATA.swaps.map(s => `<div class="swap-row"><strong>${s.base}</strong><div>${s.swaps}</div></div>`).join('');
+    }
+
+    function renderWorkout(day) {
+      const grid = document.getElementById('cardsGrid');
+      grid.innerHTML = '';
+      document.getElementById('dayTipText').textContent = day.tip;
+      document.getElementById('workoutTimeBadge').textContent = day.key === 'sun' ? '午后+晚后轻松散步' : (day.key === 'sat' ? '周末长有氧' : '19:00 – 20:05 黄金窗');
+
+      document.getElementById('rampBox').classList.toggle('hidden', !(day.exercises && day.exercises.length));
+      document.querySelectorAll('.ramp-btn').forEach(b => b.classList.toggle('active', (b.dataset.ramp === 'starter') === !!state.starterMode));
+      document.getElementById('rampNote').textContent = state.starterMode
+        ? '当前为【前 14 天新手破冰模式】：每个力量动作只做 2 组（总耗时 35 分钟左右）。若周三/周五肌肉酸痛明显，直接换 30 分钟平路散步，稳稳拿下头 14 天！'
+        : '当前为【第 3 周起完整版】：体能适应后切回 3–4 组完整容量，加速扩充肌肉糖原仓库、巩固空腹稳定在 5.6–6.0。';
+
+      if (day.exercises && day.exercises.length) {
+        day.exercises.forEach(ex => {
+          const targetSets = effectiveSets(ex);
+          const rxLabel = effectiveRepsLabel(ex);
+          const setArr = getSetArr(day.key, ex);
+          const doneCnt = setArr.filter(Boolean).length;
+          const ok = doneCnt === targetSets;
+          const imgSrc = DATA.images[ex.file] || ('images/' + ex.file);
+          const wVal = state.weights[ex.id] || '';
+          const [pHead, ...pRest] = ex.pitfall.split('：');
+
+          const card = document.createElement('article');
+          card.className = 'card' + (ok ? ' done' : '');
+          card.innerHTML = `
+            <div class="media" data-img="${imgSrc}" data-cap="${ex.order} · ${ex.name}（${rxLabel}）">
+              <img src="${imgSrc}" alt="${ex.name}示范图" loading="lazy" />
+              <span class="order-badge">${ok ? '✓ 已完成' : '动作 ' + ex.order}</span>
+              <span class="zoom-hint">点图放大</span>
+            </div>
+            <div class="card-body">
+              <div class="card-head">
+                <div class="title-wrap">
+                  <input type="checkbox" class="main-cb" data-toggle-ex="${ex.id}" ${ok ? 'checked' : ''} />
+                  <div>
+                    <h3 class="card-title">${ex.name}</h3>
+                    <div class="card-en">${ex.en}</div>
+                  </div>
+                </div>
+                <div class="prescription">${rxLabel}</div>
+              </div>
+              <div class="tags-row">
+                ${ex.muscles.map(m => `<span class="tag muscle">${m}</span>`).join('')}
+                <span class="tag rest">${ex.restText}</span>
+              </div>
+              <div class="sets-box">
+                <div class="sets-header">
+                  <span class="sets-label">分组打卡（${doneCnt} / ${targetSets} 组）</span>
+                  <label class="weight-wrap">重量 <input class="weight-input" type="text" inputmode="decimal" data-weight="${ex.id}" value="${wVal}" placeholder="kg" /></label>
+                </div>
+                <div class="sets-pills">
+                  ${setArr.map((d, i) => `<button type="button" class="set-btn${d ? ' done' : ''}" data-ex="${ex.id}" data-set="${i}">${d ? '✓ 第'+(i+1)+'组' : '第'+(i+1)+'组'}</button>`).join('')}
+                  <button type="button" class="rest-trigger" data-start-rest="${ex.restSec}">⏱ 休${ex.restSec}s</button>
+                </div>
+              </div>
+              <ul class="cues">${ex.cues.map(c => `<li>${c}</li>`).join('')}</ul>
+              <div class="pitfall"><strong>${pHead}：</strong>${pRest.join('：')}</div>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+
+        if (day.cardio) {
+          const cDone = !!state.cardioDone[day.key];
+          const imgSrc = DATA.images['incline-treadmill.jpg'] || 'images/incline-treadmill.jpg';
+          const card = document.createElement('article');
+          card.className = 'card' + (cDone ? ' done' : '');
+          card.innerHTML = `
+            <div class="media" data-img="${imgSrc}" data-cap="练后有氧 · ${day.cardio.title}">
+              <img src="${imgSrc}" alt="跑步机坡度快走" loading="lazy" />
+              <span class="order-badge">${cDone ? '✓ 有氧已完成' : '练后必做有氧'}</span>
+              <span class="zoom-hint">点图放大</span>
+            </div>
+            <div class="card-body">
+              <div class="card-head">
+                <div class="title-wrap">
+                  <input type="checkbox" class="main-cb" data-toggle-cardio="1" ${cDone ? 'checked' : ''} />
+                  <div>
+                    <h3 class="card-title">${day.cardio.title}</h3>
+                    <div class="card-en">${day.cardio.hr}</div>
+                  </div>
+                </div>
+                <div class="prescription">${day.cardio.rx.split(' · ')[0]}</div>
+              </div>
+              <div class="tags-row">
+                <span class="tag muscle">${day.cardio.rx}</span>
+                <span class="tag rest">稳降夜间与早空腹血糖</span>
+              </div>
+              <div style="font-size:13px;color:#065f46;background:#ecfdf5;border:1px solid #a7f3d0;padding:8px 10px;border-radius:10px;font-weight:600;">${day.cardio.why}</div>
+              <ul class="cues">${day.cardio.cues.map(c => `<li>${c}</li>`).join('')}</ul>
+            </div>
+          `;
+          grid.appendChild(card);
+        }
+      } else if (day.cardioItems) {
+        const arr = getCardioItemsArr(day);
+        const allOk = arr.every(Boolean);
+        const imgSrc = DATA.images['incline-treadmill.jpg'] || 'images/incline-treadmill.jpg';
+        const card = document.createElement('article');
+        card.className = 'card' + (allOk ? ' done' : '');
+        card.innerHTML = `
+          <div class="media" data-img="${imgSrc}" data-cap="${day.title}">
+            <img src="${imgSrc}" alt="${day.title}" loading="lazy" />
+            <span class="order-badge">${allOk ? '✓ 今日目标达成' : day.dayShort + '专项'}</span>
+            <span class="zoom-hint">点图放大</span>
+          </div>
+          <div class="card-body">
+            <div class="cardio-items">
+              ${day.cardioItems.map((it, idx) => `
+                <label class="cardio-row${arr[idx] ? ' checked' : ''}">
+                  <div class="cardio-row-left">
+                    <input type="checkbox" class="main-cb" data-citem="${idx}" ${arr[idx] ? 'checked' : ''} />
+                    <div>
+                      <div class="cardio-row-title">${it.title}</div>
+                      <div class="cardio-row-sub">${it.sub}</div>
+                    </div>
+                  </div>
+                  <span class="cardio-badge">${it.badge}</span>
+                </label>
+              `).join('')}
+            </div>
+            <ul class="cues">${day.cardioCues.map(c => `<li>${c}</li>`).join('')}</ul>
+            <div class="pitfall"><strong>${day.cardioPitfall.split('：')[0]}：</strong>${day.cardioPitfall.split('：').slice(1).join('：')}</div>
+          </div>
+        `;
+        grid.appendChild(card);
+      }
+    }
+
+    function classifyGlu(v) {
+      if (v < 5.6) return ['glu-ideal', '理想正常'];
+      if (v < 6.1) return ['glu-ok', '正常达标'];
+      if (v < 7.0) return ['glu-pre', '前期偏高'];
+      return ['glu-high', '偏高需关注'];
+    }
+
+    function renderLogs() {
+      const box = document.getElementById('logHistory');
+      const list = (state.logs || []).slice(0, 7);
+      box.innerHTML = list.map(r => {
+        const [cls, txt] = classifyGlu(Number(r.fbg));
+        return `
+          <div class="log-row">
+            <span><strong>${r.date}</strong></span>
+            <span>空腹 <strong>${Number(r.fbg).toFixed(2)}</strong> <span class="glu-pill ${cls}">${txt}</span></span>
+            <span>晨重 <strong>${r.weight ? Number(r.weight).toFixed(1) + ' 斤' : '--'}</strong></span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderAll() {
+      const day = getDay(state.activeDay);
+      document.getElementById('heroEyebrow').textContent = day.eyebrow;
+      document.getElementById('heroTitle').textContent = day.title;
+      document.getElementById('heroSub').textContent = day.sub;
+
+      const prog = calcDayProgress(day);
+      document.getElementById('statDone').textContent = `饮食 ${prog.mealDone}/${prog.mealTotal} 餐 · 训练 ${prog.workDone}/${prog.workTotal} 项`;
+      document.getElementById('statPct').textContent = prog.pct + '%';
+      document.getElementById('progFill').style.width = prog.pct + '%';
+
+      document.querySelectorAll('.view-btn').forEach(b => b.classList.toggle('active', b.dataset.view === state.viewMode));
+      document.getElementById('dietSection').classList.toggle('hidden', state.viewMode === 'workout');
+      document.getElementById('workoutSection').classList.toggle('hidden', state.viewMode === 'diet');
+
+      renderWeekBar();
+      renderDiet(day);
+      renderWorkout(day);
+      renderLogs();
+    }
+
+    // Delegated Events
+    document.querySelectorAll('.view-btn').forEach(b => b.addEventListener('click', () => {
+      state.viewMode = b.dataset.view;
+      save();
+      renderAll();
+    }));
+
+    document.querySelectorAll('.ramp-btn').forEach(b => b.addEventListener('click', () => {
+      state.starterMode = (b.dataset.ramp === 'starter');
+      save();
+      renderAll();
+      toast(state.starterMode ? '已切到前 2 周新手适应（每项 2 组）' : '已切回第 3 周起完整组数');
+    }));
+
+    document.getElementById('mealList').addEventListener('click', e => {
+      const mp = e.target.closest('.meal-photo');
+      if (mp) {
+        document.getElementById('lbImg').src = mp.dataset.img;
+        document.getElementById('lbCap').textContent = mp.dataset.cap;
+        document.getElementById('lightbox').classList.add('open');
+      }
+    });
+
+    document.getElementById('mealList').addEventListener('change', e => {
+      const cb = e.target.closest('.meal-cb');
+      if (!cb) return;
+      if (!state.meals[state.activeDay]) state.meals[state.activeDay] = {};
+      state.meals[state.activeDay][cb.dataset.meal] = cb.checked;
+      save();
+      renderAll();
+    });
+
+    document.getElementById('cardsGrid').addEventListener('click', e => {
+      const sb = e.target.closest('.set-btn');
+      if (sb) {
+        const day = getDay(state.activeDay);
+        const ex = day.exercises.find(x => x.id === sb.dataset.ex);
+        const arr = getSetArr(day.key, ex);
+        arr[Number(sb.dataset.set)] = !arr[Number(sb.dataset.set)];
+        state.sets[day.key + '__' + ex.id] = arr;
+        save(); renderAll(); return;
+      }
+      const rt = e.target.closest('.rest-trigger');
+      if (rt) { startWith(Number(rt.dataset.startRest)); return; }
+      const media = e.target.closest('.media');
+      if (media) {
+        document.getElementById('lbImg').src = media.dataset.img;
+        document.getElementById('lbCap').textContent = media.dataset.cap;
+        document.getElementById('lightbox').classList.add('open');
+      }
+    });
+
+    document.getElementById('cardsGrid').addEventListener('change', e => {
+      const cb = e.target.closest('.main-cb');
+      if (!cb) return;
+      const day = getDay(state.activeDay);
+      if (cb.dataset.toggleEx) {
+        const ex = day.exercises.find(x => x.id === cb.dataset.toggleEx);
+        state.sets[day.key + '__' + ex.id] = Array(effectiveSets(ex)).fill(cb.checked);
+      } else if (cb.dataset.toggleCardio) {
+        state.cardioDone[day.key] = cb.checked;
+      } else if (cb.dataset.citem !== undefined) {
+        const arr = getCardioItemsArr(day);
+        arr[Number(cb.dataset.citem)] = cb.checked;
+        state.cardioChecklist[day.key] = arr;
+      }
+      save(); renderAll();
+    });
+
+    document.getElementById('cardsGrid').addEventListener('input', e => {
+      const wi = e.target.closest('.weight-input');
+      if (wi) { state.weights[wi.dataset.weight] = wi.value; save(); }
+    });
+
+    document.getElementById('saveLogBtn').addEventListener('click', () => {
+      const fbg = parseFloat(document.getElementById('inputFbg').value);
+      const wt = parseFloat(document.getElementById('inputWeight').value);
+      if (!fbg || fbg < 2 || fbg > 30) {
+        toast('请填写合理的早空腹血糖值（如 6.3）');
+        return;
+      }
+      const now = new Date();
+      const label = `${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+      state.logs = [{ date: label, fbg: fbg, weight: isNaN(wt) ? null : wt }].concat((state.logs || []).filter(x => x.date !== label)).slice(0, 14);
+      document.getElementById('inputFbg').value = '';
+      document.getElementById('inputWeight').value = '';
+      save();
+      renderLogs();
+      toast('已保存今日欧态空腹与体重记录');
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      const day = getDay(state.activeDay);
+      if (!confirm(`确定清空${day.dayShort}的饮食、饮水与训练打卡吗？（历史血糖和负重记录保留）`)) return;
+      delete state.meals[day.key];
+      delete state.water[day.key];
+      delete state.cardioDone[day.key];
+      delete state.cardioChecklist[day.key];
+      (day.exercises || []).forEach(ex => delete state.sets[day.key + '__' + ex.id]);
+      save(); renderAll();
+      toast(`已清空${day.dayShort}打卡`);
+    });
+
+    document.getElementById('shareBtn').addEventListener('click', () => {
+      const day = getDay(state.activeDay);
+      const prog = calcDayProgress(day);
+      const cups = getWaterArr(day.key).filter(Boolean).length * 300;
+      const latest = (state.logs || [])[0];
+      const text = [
+        `🩺 控糖减脂打卡｜${day.title}`,
+        `• 今日完成度：${prog.pct}%（饮食 ${prog.mealDone}/${prog.mealTotal} 餐 · 训练 ${prog.workDone}/${prog.workTotal} 项）`,
+        `• 今日饮水：${cups} / 2400 mL`,
+        latest ? `• 最近记录（${latest.date}）：空腹 ${Number(latest.fbg).toFixed(2)} mmol/L｜晨重 ${latest.weight ? latest.weight + ' 斤' : '--'}` : ''
+      ].filter(Boolean).join('\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => toast('战报已复制，可直接发微信')).catch(() => prompt('长按复制战报：', text));
+      } else {
+        prompt('长按复制战报：', text);
+      }
+    });
+
+    document.getElementById('lbClose').addEventListener('click', () => document.getElementById('lightbox').classList.remove('open'));
+    document.getElementById('lightbox').addEventListener('click', e => {
+      if (e.target.id === 'lightbox') e.target.classList.remove('open');
+    });
+
+    // Rest Timer
+    let preset = 90, remain = 90, timer = null;
+    const disp = document.getElementById('timerDisplay');
+    const tog = document.getElementById('timerToggle');
+    function fmt(s) { return String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0'); }
+    function chime() {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        const ctx = new Ctx();
+        [880, 1174.66].forEach((f, i) => {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.frequency.value = f;
+          g.gain.setValueAtTime(0.001, ctx.currentTime + i*0.16);
+          g.gain.exponentialRampToValueAtTime(0.18, ctx.currentTime + i*0.16 + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i*0.16 + 0.25);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(ctx.currentTime + i*0.16); o.stop(ctx.currentTime + i*0.16 + 0.26);
+        });
+      } catch (e) {}
+    }
+    function drawTimer() {
+      disp.textContent = fmt(remain);
+      disp.classList.toggle('running', !!timer);
+      disp.classList.toggle('zero', remain === 0);
+      tog.textContent = timer ? '暂停' : (remain === 0 ? '再来一组' : '开始休息');
+    }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } drawTimer(); }
+    function start() {
+      if (remain <= 0) remain = preset;
+      if (timer) return;
+      timer = setInterval(() => {
+        remain--;
+        if (remain <= 0) { remain = 0; stop(); chime(); return; }
+        drawTimer();
+      }, 1000);
+      drawTimer();
+    }
+    function startWith(sec) {
+      stop(); preset = sec; remain = sec;
+      document.querySelectorAll('[data-preset]').forEach(b => b.classList.toggle('active', Number(b.dataset.preset) === sec));
+      start();
+    }
+    document.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('click', () => {
+      stop(); preset = Number(b.dataset.preset); remain = preset;
+      document.querySelectorAll('[data-preset]').forEach(x => x.classList.remove('active'));
+      b.classList.add('active'); drawTimer();
+    }));
+    tog.addEventListener('click', () => timer ? stop() : start());
+    document.getElementById('timerReset').addEventListener('click', () => { stop(); remain = preset; drawTimer(); });
+
+    renderAll();
+    drawTimer();
+  </script>
+</body>
+</html>

@@ -26,6 +26,35 @@
     }
     .wrap { max-width: 680px; margin: 0 auto; }
 
+    /* Top Mode Switcher */
+    .mode-switcher {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 13px;
+      margin-bottom: 10px;
+    }
+    .mode-pill {
+      text-decoration: none;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #475569;
+      padding: 7px 12px;
+      border-radius: 10px;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .mode-pill.active {
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
     /* Hero Banner — matches push-day & leg-day exact signature look */
     .hero {
       background: linear-gradient(135deg, #0f172a 0%, #1e293b 70%, #334155 100%);
@@ -711,6 +740,10 @@
 </head>
 <body>
   <div class="wrap">
+    <div class="mode-switcher" role="navigation" aria-label="计划版本切换">
+      <a class="mode-pill active" href="index.html" aria-current="page">🏋️ 常规进阶版</a>
+      <a class="mode-pill" href="sugar-control.html">🩺 控糖减脂专版（7天不重样食谱）</a>
+    </div>
     <header class="hero">
       <div class="hero-top">
         <div class="hero-left">
